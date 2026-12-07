@@ -1,0 +1,6 @@
+analysis/*.csv
+analysis/*.html
+analysis/*_files/
+.Rhistory
+.RData
+.Rproj.user/

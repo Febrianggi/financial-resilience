@@ -1,0 +1,1599 @@
+---
+title: "Analisis Financial Resilience Negara-Negara ASEAN: Studi Konfirmatori Pengaruh Faktor Demografis, Sosial-Ekonomi, dan Akses Digital Menggunakan Partial Proportional Odds Model"
+subtitle: "Studi Berbasis Data Global Findex 2021-2023"
+author: "Febrianggi Caesar Immanuel dan Rahiyang Raja Niskala Prabasmoro"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+output:
+  html_document:
+    theme: lumen
+    highlight: textmate
+    toc: true
+    toc_depth: 2
+    toc_float: true
+    number_sections: true
+    code_folding: hide
+    df_print: paged
+---
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Source+Sans+3:wght@400;500;600;700;800&display=swap');
+
+:root{
+--ink:#172033;
+--muted:#64748b;
+--line:#d8dee9;
+--navy:#1e3a8a;
+--violet:#6d28d9;
+--cyan:#0891b2;
+--coral:#f97316;
+--rose:#e11d48;
+--soft-blue:#eaf2ff;
+--soft-violet:#f1e9ff;
+--soft-coral:#fff3e8;
+--shadow:0 20px 45px rgba(23,32,51,.10);
+}
+body{
+font-family:"Source Sans 3",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+color:var(--ink);
+background:linear-gradient(135deg,#f8fbff 0%,#f7f1ff 45%,#fff8f0 100%);
+line-height:1.70;
+font-size:16px;
+}
+.main-container{
+max-width:1280px!important;
+width:94%!important;
+margin-left:auto;
+margin-right:auto;
+background:rgba(255,255,255,.98);
+border-radius:22px;
+box-shadow:var(--shadow);
+padding:34px 48px 60px 48px;
+border:1px solid rgba(107,114,128,.18);
+}
+.title{
+font-weight:800;
+color:#fff!important;
+padding:38px 42px;
+border-radius:22px;
+background:linear-gradient(125deg,var(--navy),var(--violet) 52%,var(--coral));
+box-shadow:0 18px 42px rgba(109,40,217,.23);
+margin-bottom:14px;
+}
+.subtitle{
+color:var(--ink);
+font-weight:600;
+font-size:1.25rem;
+margin-top:14px;
+margin-bottom:24px;
+}
+.author,.date{
+color:var(--muted);
+font-weight:700;
+}
+h1,h2,h3,h4{
+font-weight:800;
+color:var(--ink);
+}
+h1{
+border-bottom:4px solid transparent;
+border-image:linear-gradient(90deg,var(--violet),var(--coral),transparent) 1;
+padding-bottom:12px;
+margin-top:44px;
+}
+h2{
+margin-top:34px;
+padding-left:14px;
+border-left:8px solid var(--violet);
+}
+h3{
+color:var(--navy);
+margin-top:30px;
+}
+pre,pre.sourceCode{
+background:#fbfdff!important;
+color:#172033!important;
+border-radius:14px;
+border:1px solid var(--line);
+padding:18px 20px;
+box-shadow:0 8px 22px rgba(23,32,51,.07);
+}
+code{
+font-family:"Fira Code","SFMono-Regular",Consolas,monospace;
+background:#f1f5f9;
+color:#1e3a8a;
+border-radius:6px;
+padding:2px 6px;
+}
+button.code-folding-btn{
+border-radius:999px!important;
+border:1px solid rgba(109,40,217,.25)!important;
+background:linear-gradient(90deg,var(--navy),var(--violet))!important;
+color:white!important;
+font-weight:800!important;
+box-shadow:0 8px 18px rgba(30,58,138,.18);
+}
+.table,table{
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 8px 24px rgba(23,32,51,.07);
+}
+thead{
+background:linear-gradient(90deg,var(--navy),var(--violet));
+color:white;
+}
+th{
+font-weight:700;
+}
+tbody tr:nth-child(even){
+background:#f8fafc;
+}
+.tocify{
+border-radius:14px!important;
+border:1px solid rgba(107,114,128,.20)!important;
+box-shadow:0 12px 28px rgba(23,32,51,.08);
+}
+.list-group-item.active,.list-group-item.active:hover,.list-group-item.active:focus{
+background:linear-gradient(90deg,var(--navy),var(--violet))!important;
+border-color:var(--violet)!important;
+}
+.note-box,.formula-box,.interpret-box,.analysis-box,.limit-box{
+border-radius:18px;
+padding:22px 26px;
+margin:24px 0;
+box-shadow:0 12px 30px rgba(23,32,51,.07);
+border:1px solid rgba(107,114,128,.16);
+}
+.note-box{
+background:linear-gradient(135deg,#ffffff,var(--soft-blue));
+border-left:8px solid var(--cyan);
+}
+.formula-box{
+background:linear-gradient(135deg,#ffffff,var(--soft-violet));
+border-left:8px solid var(--violet);
+}
+.interpret-box{
+background:linear-gradient(135deg,#ffffff,var(--soft-coral));
+border-left:8px solid var(--coral);
+}
+.analysis-box{
+background:linear-gradient(135deg,#ffffff,#edf7ff);
+border-left:8px solid var(--navy);
+}
+.limit-box{
+background:linear-gradient(135deg,#ffffff,#fff7ed);
+border-left:8px solid var(--rose);
+}
+.badge-var{
+display:inline-block;
+padding:5px 10px;
+border-radius:9px;
+background:#eaf2ff;
+color:#1e3a8a;
+font-weight:800;
+font-family:"Fira Code",Consolas,monospace;
+}
+.caption{
+color:var(--muted);
+font-size:.92rem;
+text-align:center;
+}
+
+.table-responsive,
+.kable-table-scroll,
+div[style*="overflow-x"]{
+width:100% !important;
+max-width:100% !important;
+overflow-x:auto !important;
+overflow-y:hidden !important;
+-webkit-overflow-scrolling:touch;
+border-radius:12px;
+display:block;
+}
+.table-responsive table,
+.kable-table-scroll table,
+div[style*="overflow-x"] table,
+div[style*="overflow-x"] .table{
+width:max-content !important;
+max-width:none !important;
+min-width:100% !important;
+margin-bottom:0 !important;
+white-space:nowrap !important;
+table-layout:auto !important;
+}
+.table-responsive th,
+.table-responsive td,
+.kable-table-scroll th,
+.kable-table-scroll td,
+div[style*="overflow-x"] th,
+div[style*="overflow-x"] td{
+white-space:nowrap !important;
+vertical-align:top !important;
+}
+.table-responsive::-webkit-scrollbar,
+div[style*="overflow-x"]::-webkit-scrollbar{
+height:11px;
+}
+.table-responsive::-webkit-scrollbar-track,
+div[style*="overflow-x"]::-webkit-scrollbar-track{
+background:#eef2f7;
+border-radius:999px;
+}
+.table-responsive::-webkit-scrollbar-thumb,
+div[style*="overflow-x"]::-webkit-scrollbar-thumb{
+background:linear-gradient(90deg,var(--navy),var(--violet));
+border-radius:999px;
+}
+.key-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:16px;
+margin:22px 0 28px 0;
+}
+.key-card{
+border-radius:18px;
+padding:18px 20px;
+background:linear-gradient(135deg,#ffffff,#f8fbff);
+border:1px solid rgba(107,114,128,.16);
+box-shadow:0 10px 24px rgba(23,32,51,.06);
+}
+.key-card .label{
+color:var(--muted);
+font-weight:800;
+text-transform:uppercase;
+letter-spacing:.04em;
+font-size:.80rem;
+}
+.key-card .value{
+color:var(--navy);
+font-size:1.45rem;
+font-weight:900;
+margin-top:4px;
+}
+.small-note{
+color:var(--muted);
+font-size:.94rem;
+}
+
+.table-center{
+width:100% !important;
+text-align:center !important;
+margin:20px auto 28px auto !important;
+}
+.table-center .table-responsive,
+.table-center .kable-table-scroll,
+.table-center > div[style*="overflow-x"]{
+display:inline-block !important;
+width:auto !important;
+max-width:100% !important;
+margin-left:auto !important;
+margin-right:auto !important;
+text-align:left !important;
+overflow-x:auto !important;
+vertical-align:top !important;
+}
+.table-center table,
+.table-center .table,
+.table-responsive > table,
+.table-responsive > .table,
+div[style*="overflow-x"] table,
+div[style*="overflow-x"] .table{
+margin-left:auto !important;
+margin-right:auto !important;
+}
+.table-center .table-responsive table,
+.table-center .table-responsive .table,
+.table-center .kable-table-scroll table,
+.table-center .kable-table-scroll .table,
+.table-center div[style*="overflow-x"] table,
+.table-center div[style*="overflow-x"] .table{
+width:auto !important;
+min-width:unset !important;
+max-width:none !important;
+display:table !important;
+}
+.table-center caption{
+caption-side:top;
+text-align:center !important;
+color:var(--muted);
+font-weight:700;
+margin-bottom:8px;
+}
+</style>
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  fig.width = 9,
+  fig.height = 5.6,
+  dpi = 96
+)
+
+options(width = 120, scipen = 999)
+options(contrasts = c("contr.treatment", "contr.poly"))
+
+suppressPackageStartupMessages({
+  library(tidyverse)
+  library(MASS)
+  library(ordinal)
+  library(car)
+  library(caret)
+  library(scales)
+  library(knitr)
+  library(kableExtra)
+  library(htmltools)
+})
+
+pal_resp <- c(
+  "Very difficult" = "#e11d48",
+  "Somewhat difficult" = "#f97316",
+  "Not difficult at all" = "#0891b2"
+)
+
+pretty_num <- function(x, digits = 3) {
+  val <- round(x, digits)
+  val[!is.na(val) & abs(val) == 0] <- 0
+  ifelse(
+    is.na(val),
+    "NA",
+    formatC(
+      val,
+      format = "f",
+      digits = digits,
+      big.mark = ".",
+      decimal.mark = ","
+    )
+  )
+}
+
+pretty_percent <- function(x, accuracy = 0.01) {
+  scales::percent(
+    x,
+    accuracy = accuracy,
+    decimal.mark = ",",
+    big.mark = "."
+  )
+}
+
+pretty_p <- function(p) {
+  dplyr::case_when(
+    is.na(p) ~ "NA",
+    p < 0.001 ~ "<0,001",
+    TRUE ~ formatC(round(p, 4), format = "f", digits = 4, decimal.mark = ",")
+  )
+}
+
+table_clean <- function(tbl, caption = NULL, full_width = FALSE) {
+  tbl_safe <- tbl |>
+    dplyr::mutate(
+      dplyr::across(
+        dplyr::where(is.character),
+        ~ stringr::str_replace_all(.x, "<(?!/?br\\b)", "&lt;")
+      )
+    )
+
+  kbl_html <- kableExtra::kbl(
+    tbl_safe,
+    format = "html",
+    caption = caption,
+    align = rep("c", ncol(tbl_safe)),
+    escape = FALSE
+  ) |>
+    kableExtra::kable_styling(
+      bootstrap_options = c("striped", "hover", "condensed", "responsive"),
+      full_width = full_width,
+      position = "center",
+      font_size = 13
+    )
+
+  knitr::raw_html(
+    paste0('<div class="table-center">\n', as.character(kbl_html), '\n</div>')
+  )
+}
+
+read_findex_csv <- function(path) {
+  sample_lines <- readLines(path, n = 5, warn = FALSE)
+  n_semi  <- sum(stringr::str_count(sample_lines, ";"))
+  n_comma <- sum(stringr::str_count(sample_lines, ","))
+  delim   <- ifelse(n_semi > n_comma, ";", ",")
+
+  readr::read_delim(
+    file = path,
+    delim = delim,
+    show_col_types = FALSE,
+    locale = readr::locale(encoding = "UTF-8")
+  )
+}
+
+make_formula <- function(response, terms_x) {
+  if (length(terms_x) == 0) {
+    stats::as.formula(paste(response, "~ 1"))
+  } else {
+    stats::as.formula(paste(response, "~", paste(terms_x, collapse = " + ")))
+  }
+}
+
+make_nominal_formula <- function(terms_nominal) {
+  terms_nominal <- unique(terms_nominal)
+  terms_nominal <- terms_nominal[!is.na(terms_nominal) & terms_nominal != ""]
+
+  if (length(terms_nominal) == 0) {
+    NULL
+  } else {
+    stats::as.formula(paste("~", paste(terms_nominal, collapse = " + ")))
+  }
+}
+
+fit_clm_po <- function(formula, data_input) {
+  ordinal::clm(
+    formula = formula,
+    data = data_input,
+    weights = .case_weight,
+    link = "logit",
+    Hess = TRUE
+  )
+}
+
+fit_clm_ppom <- function(formula, nominal_formula, data_input) {
+  if (is.null(nominal_formula)) {
+    ordinal::clm(
+      formula = formula,
+      data = data_input,
+      weights = .case_weight,
+      link = "logit",
+      Hess = TRUE
+    )
+  } else {
+    ordinal::clm(
+      formula = formula,
+      nominal = nominal_formula,
+      data = data_input,
+      weights = .case_weight,
+      link = "logit",
+      Hess = TRUE
+    )
+  }
+}
+
+fit_clm_with_warnings <- function(formula, nominal_formula, data_input) {
+  warns <- character()
+  err <- NULL
+
+  mod <- tryCatch(
+    withCallingHandlers(
+      fit_clm_ppom(formula, nominal_formula, data_input),
+      warning = function(w) {
+        warns <<- c(warns, conditionMessage(w))
+        invokeRestart("muffleWarning")
+      }
+    ),
+    error = function(e) {
+      err <<- conditionMessage(e)
+      NULL
+    }
+  )
+
+  list(
+    model = mod,
+    warnings = unique(warns),
+    error = err
+  )
+}
+
+lr_test <- function(model_reduced, model_full, label = "LR Test") {
+  ll_r <- as.numeric(stats::logLik(model_reduced))
+  ll_f <- as.numeric(stats::logLik(model_full))
+  df_r <- attr(stats::logLik(model_reduced), "df")
+  df_f <- attr(stats::logLik(model_full), "df")
+
+  LR <- 2 * (ll_f - ll_r)
+  df_diff <- df_f - df_r
+  p <- ifelse(df_diff > 0, stats::pchisq(LR, df = df_diff, lower.tail = FALSE), NA_real_)
+
+  tibble::tibble(
+    Uji = label,
+    LR = LR,
+    df = df_diff,
+    `p-value` = p,
+    Keputusan = dplyr::case_when(
+      is.na(p) ~ "Tidak dapat diuji",
+      p < 0.05 ~ "Signifikan",
+      TRUE ~ "Tidak signifikan"
+    )
+  )
+}
+
+tidy_clm <- function(model) {
+  sm <- summary(model)
+
+  coef_mat <- as.data.frame(sm$coefficients) |>
+    tibble::rownames_to_column("Parameter") |>
+    tibble::as_tibble()
+
+  est_col <- names(coef_mat)[stringr::str_detect(names(coef_mat), regex("^Estimate$", ignore_case = TRUE))][1]
+  se_col  <- names(coef_mat)[stringr::str_detect(names(coef_mat), regex("Std", ignore_case = TRUE))][1]
+  z_col   <- names(coef_mat)[stringr::str_detect(names(coef_mat), regex("z value|^z", ignore_case = TRUE))][1]
+
+  coef_mat |>
+    dplyr::transmute(
+      Parameter = Parameter,
+      Estimate_model = .data[[est_col]],
+      Estimate = .data[[est_col]],
+      `Std. Error` = .data[[se_col]],
+      `z value` = .data[[z_col]],
+      `p-value` = 2 * stats::pnorm(abs(`z value`), lower.tail = FALSE),
+      Jenis = dplyr::case_when(
+        stringr::str_detect(Parameter, "\\|") &
+          stringr::str_detect(Parameter, "\\.") &
+          !stringr::str_detect(Parameter, "\\(Intercept\\)") ~ "Efek non-proporsional",
+        stringr::str_detect(Parameter, "\\(Intercept\\)") ~ "Cutpoint",
+        stringr::str_detect(Parameter, "\\|") &
+          !stringr::str_detect(Parameter, "\\.") ~ "Cutpoint",
+        TRUE ~ "Efek proporsional"
+      ),
+      OR_asli = exp(Estimate_model),
+      OR = exp(Estimate_model),
+      OR_akhir = dplyr::if_else(
+        Jenis == "Efek non-proporsional",
+        exp(-Estimate_model),
+        exp(Estimate_model)
+      ),
+      `CI 2.5%` = exp(Estimate_model - 1.96 * `Std. Error`),
+      `CI 97.5%` = exp(Estimate_model + 1.96 * `Std. Error`),
+      Keputusan = dplyr::case_when(
+        is.na(`p-value`) ~ NA_character_,
+        `p-value` < 0.05 ~ "Signifikan",
+        TRUE ~ "Tidak signifikan"
+      )
+    ) |>
+    dplyr::filter(!(is.na(Estimate) & is.na(`Std. Error`) & is.na(`p-value`)))
+}
+
+predict_probs_clm <- function(model, newdata) {
+  y_levels <- levels(newdata$financial_resilience)
+
+  newdata_pred <- newdata
+  if ("financial_resilience" %in% names(newdata_pred)) {
+    newdata_pred$financial_resilience <- NULL
+  }
+
+  pr <- stats::predict(model, newdata = newdata_pred, type = "prob")
+
+  if (is.list(pr) && !is.null(pr$fit)) {
+    prob <- pr$fit
+  } else {
+    prob <- pr
+  }
+
+  prob <- as.data.frame(prob, check.names = FALSE)
+
+  if (ncol(prob) != length(y_levels)) {
+    stop(
+      "Output predict(type='prob') tidak berisi probabilitas semua kategori Y. ",
+      "Jumlah kolom prediksi = ", ncol(prob),
+      ", jumlah kategori Y = ", length(y_levels), "."
+    )
+  }
+
+  names(prob) <- y_levels
+  tibble::as_tibble(prob)
+}
+
+make_pred_class <- function(prob_tbl, y_levels) {
+  idx <- max.col(as.matrix(prob_tbl[, y_levels, drop = FALSE]), ties.method = "first")
+  factor(y_levels[idx], levels = y_levels, ordered = TRUE)
+}
+
+ordinal_classification_metrics <- function(actual, predicted) {
+  actual_num <- as.numeric(actual)
+  pred_num <- as.numeric(predicted)
+  diff_abs <- abs(actual_num - pred_num)
+
+  tibble::tibble(
+    `Akurasi tepat` = mean(diff_abs == 0),
+    `Akurasi toleransi satu tingkat` = mean(diff_abs <= 1),
+    `Rata-rata jarak ordinal` = mean(diff_abs)
+  )
+}
+
+deviance_gof_grouped <- function(model, data_input, x_terms, y_name = "financial_resilience") {
+  y_levels <- levels(data_input[[y_name]])
+  prob <- predict_probs_clm(model, data_input)
+
+  prob_for_join <- prob
+  names(prob_for_join) <- paste0("p_", seq_along(y_levels))
+
+  pattern_data <- data_input |>
+    dplyr::mutate(row_id_tmp = dplyr::row_number()) |>
+    dplyr::bind_cols(prob_for_join)
+
+  if ("age" %in% x_terms) {
+    pattern_data$age <- round(pattern_data$age)
+  }
+
+  pattern_df <- pattern_data[, x_terms, drop = FALSE]
+  pattern_data$pattern_id <- do.call(interaction, c(pattern_df, list(drop = TRUE)))
+
+  obs <- pattern_data |>
+    dplyr::mutate(actual_chr = as.character(.data[[y_name]])) |>
+    dplyr::count(pattern_id, actual_chr, name = "observed") |>
+    tidyr::complete(
+      pattern_id,
+      actual_chr = y_levels,
+      fill = list(observed = 0)
+    )
+
+  exp <- pattern_data |>
+    dplyr::group_by(pattern_id) |>
+    dplyr::summarise(
+      dplyr::across(dplyr::starts_with("p_"), ~ sum(.x), .names = "{.col}"),
+      .groups = "drop"
+    ) |>
+    tidyr::pivot_longer(
+      cols = dplyr::starts_with("p_"),
+      names_to = "p_col",
+      values_to = "expected"
+    ) |>
+    dplyr::mutate(
+      actual_chr = y_levels[as.integer(stringr::str_remove(p_col, "^p_"))]
+    ) |>
+    dplyr::select(pattern_id, actual_chr, expected)
+
+  gof_tbl <- obs |>
+    dplyr::left_join(exp, by = c("pattern_id", "actual_chr")) |>
+    dplyr::mutate(
+      expected = pmax(expected, 1e-10),
+      component = dplyr::if_else(
+        observed > 0,
+        2 * observed * log(observed / expected),
+        0
+      )
+    )
+
+  G2 <- sum(gof_tbl$component, na.rm = TRUE)
+  n_patterns <- dplyr::n_distinct(pattern_data$pattern_id)
+  J <- length(y_levels)
+  n_params <- attr(stats::logLik(model), "df")
+  df_gof <- n_patterns * (J - 1) - n_params
+  p_value <- ifelse(df_gof > 0, stats::pchisq(G2, df = df_gof, lower.tail = FALSE), NA_real_)
+
+  tibble::tibble(
+    Statistik = G2,
+    df = df_gof,
+    `p-value` = p_value,
+    Keputusan = dplyr::if_else(
+      p_value > 0.05,
+      "Tidak ada indikasi lack of fit",
+      "Ada indikasi lack of fit"
+    )
+  )
+}
+```
+
+# Pendahuluan
+
+<div class="note-box">
+**Financial resilience** dalam penelitian ini dipahami sebagai kemampuan individu memperoleh dana darurat dalam jangka pendek ketika menghadapi guncangan ekonomi. Ukuran ini penting karena tidak hanya menggambarkan kepemilikan akses keuangan, tetapi juga menunjukkan kesiapan individu menghadapi kebutuhan mendesak.
+</div>
+
+Financial resilience merupakan dimensi penting dalam kesejahteraan finansial karena melengkapi ukuran inklusi keuangan tradisional seperti kepemilikan rekening. Di kawasan ASEAN, isu ini menjadi relevan karena negara-negara anggota memiliki tingkat pembangunan ekonomi, infrastruktur keuangan, dan kondisi sosial yang beragam. Perbedaan tersebut dapat memengaruhi kemampuan individu dalam memperoleh dana darurat ketika terjadi guncangan ekonomi.
+
+Penelitian ini menggunakan data mikro Global Findex 2021-2023 yang dirilis oleh The World Bank. Global Findex dipilih karena menyediakan instrumen survei yang relatif seragam lintas negara dan memuat pertanyaan mengenai kemampuan memperoleh dana darurat dalam 30 hari. Analisis difokuskan pada enam negara ASEAN, yaitu Kamboja, Indonesia, Lao PDR, Malaysia, Singapura, dan Vietnam, sehingga variasi antarnegara dapat dikontrol melalui variabel `economy`.
+
+Variabel respons memiliki tiga kategori berurutan, yaitu *Very difficult*, *Somewhat difficult*, dan *Not difficult at all*. Karena respons bersifat ordinal, pendekatan awal yang digunakan adalah regresi logistik ordinal dengan asumsi *proportional odds*. Namun, apabila asumsi tersebut tidak terpenuhi, analisis dilanjutkan menggunakan *Partial Proportional Odds Model* (PPOM). PPOM dipilih karena tetap mempertahankan struktur ordinal respons, tetapi lebih fleksibel dengan mengizinkan sebagian prediktor memiliki efek berbeda pada setiap batas kategori.
+
+# Metode Penelitian
+
+## Data
+
+<div class="analysis-box">
+Data yang digunakan merupakan data sekunder dari **Global Findex 2021-2023** yang tersedia melalui World Bank Microdata Library. Unit analisis adalah responden individu berusia 15 tahun ke atas pada enam negara ASEAN yang masuk ke dalam data bersih penelitian.
+</div>
+
+Sebelum pemodelan, dilakukan pemilihan variabel penelitian, pembatasan kategori respons pada jawaban substantif, penghapusan kode non-substantif seperti *refuse to answer* dan *don’t know*, serta penghapusan observasi yang memiliki nilai hilang pada variabel analisis.
+
+```{r}
+data_candidates <- c(
+  "global_findex_asean_clean(2).csv",
+  "global_findex_asean_clean(1).csv",
+  "global_findex_asean_clean.csv"
+)
+data_path <- data_candidates[file.exists(data_candidates)][1]
+
+if (is.na(data_path)) {
+  stop("File data tidak ditemukan. Pastikan global_findex_asean_clean.csv berada pada folder yang sama dengan file Rmd.")
+}
+
+df_raw <- read_findex_csv(data_path)
+names(df_raw) <- stringr::str_trim(names(df_raw))
+
+y_var <- "fin24a"
+weight_var <- "wgt"
+
+x_core <- c(
+  "age",
+  "educ",
+  "inc_q",
+  "emp_in",
+  "urbanicity_f2f",
+  "saved",
+  "internetaccess"
+)
+
+control_vars <- c("economy")
+x_model_terms <- c(control_vars, x_core)
+
+all_needed <- c("economy", "economycode", "year", y_var, x_core, weight_var)
+
+missing_cols <- setdiff(all_needed, names(df_raw))
+if (length(missing_cols) > 0) {
+  stop("Kolom tidak ditemukan: ", paste(missing_cols, collapse = ", "))
+}
+
+df0 <- df_raw |>
+  dplyr::select(dplyr::all_of(all_needed)) |>
+  dplyr::mutate(
+    dplyr::across(
+      dplyr::all_of(c(y_var, x_core, weight_var)),
+      ~ suppressWarnings(as.numeric(.x))
+    )
+  )
+
+invalid_codes_list <- list(
+  educ = c(4, 5),
+  internetaccess = c(3)
+)
+
+df1 <- df0
+
+for (v in names(invalid_codes_list)) {
+  bad <- invalid_codes_list[[v]]
+  df1[[v]][df1[[v]] %in% bad] <- NA_real_
+}
+
+df_clean <- df1 |>
+  dplyr::filter(.data[[y_var]] %in% c(1, 2, 3)) |>
+  tidyr::drop_na(dplyr::all_of(c(y_var, x_core, weight_var, "economy")))
+
+df_model <- df_clean |>
+  dplyr::mutate(
+    economy = factor(economy),
+
+    financial_resilience = factor(
+      fin24a,
+      levels = c(1, 2, 3),
+      labels = c("Very difficult", "Somewhat difficult", "Not difficult at all"),
+      ordered = TRUE
+    ),
+
+    educ = factor(
+      educ,
+      levels = c(1, 2, 3),
+      labels = c("Primary or less", "Secondary", "Tertiary or more"),
+      ordered = FALSE
+    ),
+
+    inc_q = factor(
+      inc_q,
+      levels = c(1, 2, 3, 4, 5),
+      labels = c("Poorest 20%", "Second 20%", "Middle 20%", "Fourth 20%", "Richest 20%"),
+      ordered = FALSE
+    ),
+
+    emp_in = factor(
+      emp_in,
+      levels = c(1, 2),
+      labels = c("In workforce", "Out of workforce")
+    ),
+
+    urbanicity_f2f = factor(
+      urbanicity_f2f,
+      levels = c(1, 2),
+      labels = c("Rural", "Urban")
+    ),
+
+    saved = factor(
+      saved,
+      levels = c(0, 1),
+      labels = c("No", "Yes")
+    ),
+
+    internetaccess = factor(
+      internetaccess,
+      levels = c(1, 2),
+      labels = c("Yes", "No")
+    ),
+
+    .case_weight = .data[[weight_var]]
+  ) |>
+  tidyr::drop_na(dplyr::all_of(c("financial_resilience", x_model_terms, weight_var)))
+```
+
+```{r}
+preprocess_table <- tibble::tibble(
+  Keterangan = c("Observasi awal", "Observasi setelah preprocessing", "Jumlah negara"),
+  Nilai = c(
+    pretty_num(nrow(df_raw), 0),
+    pretty_num(nrow(df_model), 0),
+    pretty_num(dplyr::n_distinct(df_model$economy), 0)
+  )
+)
+
+table_clean(preprocess_table, "Tabel 1. Ringkasan preprocessing")
+```
+
+## Variabel Penelitian
+
+Variabel respons dalam penelitian ini adalah `financial_resilience`, yaitu tingkat kesulitan responden dalam mengumpulkan dana darurat dalam 30 hari. Kategori yang lebih tinggi menunjukkan ketahanan finansial yang lebih baik. Variabel prediktor mencakup faktor demografis, sosial-ekonomi, perilaku keuangan, dan akses digital. Variabel `economy` digunakan sebagai kontrol negara agar perbedaan konteks antarnegara tetap diperhitungkan dalam model.
+
+```{r}
+variable_table <- tibble::tibble(
+  Variabel = c(
+    "financial_resilience",
+    "economy",
+    "age",
+    "educ",
+    "inc_q",
+    "emp_in",
+    "urbanicity_f2f",
+    "saved",
+    "internetaccess"
+  ),
+  Peran = c(
+    "Respons",
+    "Kontrol",
+    "Prediktor",
+    "Prediktor",
+    "Prediktor",
+    "Prediktor",
+    "Prediktor",
+    "Prediktor",
+    "Prediktor"
+  ),
+  Keterangan = c(
+    "Tingkat kesulitan memperoleh dana darurat",
+    "Negara responden",
+    "Usia responden",
+    "Tingkat pendidikan",
+    "Kuintil pendapatan",
+    "Status angkatan kerja",
+    "Wilayah tempat tinggal",
+    "Status menabung",
+    "Akses internet"
+  ),
+  `Skala Data` = c(
+    "Ordinal",
+    "Nominal",
+    "Rasio",
+    "Nominal",
+    "Nominal",
+    "Nominal",
+    "Nominal",
+    "Nominal",
+    "Nominal"
+  ),
+  `Kategori/Kode` = c(
+    paste(levels(df_model$financial_resilience), collapse = "<br>"),
+    paste(levels(df_model$economy), collapse = "<br>"),
+    "Usia dalam tahun",
+    paste(levels(df_model$educ), collapse = "<br>"),
+    paste(levels(df_model$inc_q), collapse = "<br>"),
+    paste(levels(df_model$emp_in), collapse = "<br>"),
+    paste(levels(df_model$urbanicity_f2f), collapse = "<br>"),
+    paste(levels(df_model$saved), collapse = "<br>"),
+    paste(levels(df_model$internetaccess), collapse = "<br>")
+  )
+)
+
+table_clean(variable_table, "Tabel 2. Variabel yang digunakan dalam penelitian", full_width = TRUE)
+```
+
+## Metode Analisis
+
+### Variance Inflation Factor
+
+Sebelum pemodelan, multikolinearitas antarvariabel prediktor diperiksa menggunakan *Variance Inflation Factor* (VIF). Untuk variabel kategorik dengan lebih dari dua kategori, interpretasi dilakukan menggunakan *Adjusted GVIF*. Variabel dikatakan tidak menunjukkan multikolinearitas serius apabila nilai VIF atau Adjusted GVIF berada jauh di bawah ambang batas umum 5.
+
+### Regresi Logistik Ordinal
+
+<div class="formula-box">
+Model awal yang digunakan adalah **proportional odds model** dengan fungsi logit kumulatif. Model ini sesuai untuk respons ordinal karena mempertahankan urutan kategori respons.
+</div>
+
+$$\log\left(\frac{P(Y_i \le j \mid \mathbf{x}_i)}{P(Y_i > j \mid \mathbf{x}_i)}\right) = \alpha_j - \mathbf{x}_i^\top \boldsymbol{\beta}.$$
+
+Pada persamaan tersebut, $\alpha_j$ merupakan threshold atau cutpoint untuk kategori ke-$j$, sedangkan $\boldsymbol{\beta}$ merupakan koefisien regresi variabel prediktor. Model proportional odds mengasumsikan koefisien prediktor konstan pada seluruh batas kategori respons.
+
+### Estimasi Parameter
+
+Parameter model diestimasi menggunakan metode *Maximum Likelihood Estimation* (MLE). Secara umum, fungsi log-likelihood untuk respons ordinal dapat ditulis sebagai berikut.
+
+$$\ell(\alpha, \beta) = \sum_{i=1}^{n} \sum_{j=1}^{J} y_{ij} \ln(P(Y_i = j)).$$
+
+### Pemeriksaan Asumsi Proportional Odds
+
+Asumsi proportional odds menyatakan bahwa pengaruh prediktor bernilai konstan pada setiap batas kategori respons. Pemeriksaan dilakukan melalui pendekatan *Brant test* apabila paket tersedia dan melalui *Likelihood Ratio Test* (LRT) per prediktor dengan membandingkan model PO terhadap model yang mengizinkan prediktor tertentu menjadi efek non-proporsional. Jika nilai p-value kurang dari 0,05, prediktor tersebut terindikasi melanggar asumsi proportional odds.
+
+### Partial Proportional Odds Model
+
+<div class="formula-box">
+PPOM digunakan ketika asumsi proportional odds tidak sepenuhnya terpenuhi. Dalam PPOM, prediktor yang memenuhi asumsi tetap memiliki satu koefisien umum, sedangkan prediktor yang melanggar asumsi diizinkan memiliki koefisien berbeda pada setiap threshold kategori.
+</div>
+
+Model ini lebih fleksibel daripada model PO, tetapi tetap mempertahankan struktur ordinal yang akan hilang apabila respons dimodelkan dengan regresi logistik multinomial.
+
+### Pemilihan dan Evaluasi Model
+
+Pemilihan model dilakukan berdasarkan nilai AIC dan uji LRT. Model yang memiliki AIC lebih kecil dan peningkatan kecocokan signifikan dipertimbangkan sebagai model yang lebih baik. Rumus AIC dan LR ditulis sebagai berikut.
+
+$$AIC = -2\ln(L) + 2k$$
+
+$$LR = -2(\ln L_0 - \ln L_1) \sim \chi^2_{df}.$$
+
+### Odds Ratio
+
+<div class="interpret-box">
+Nilai odds ratio asli dihitung dengan `exp(Estimate)` dan dipertahankan sesuai output `ordinal::clm`. Untuk efek non-proporsional dari komponen `nominal`, tabel juga menampilkan OR akhir khusus untuk membantu interpretasi arah financial resilience yang lebih tinggi, yaitu `exp(-Estimate)` atau kebalikan dari OR asli. Confidence interval pada tabel tetap menggunakan confidence interval asli untuk OR asli, bukan confidence interval dari OR akhir. Pada variabel non-proporsional, OR tetap dibaca per threshold karena pengaruhnya tidak sama pada seluruh batas kategori respons.
+</div>
+
+### Uji Kecocokan Model dan Evaluasi Kinerja
+
+Kecocokan model diperiksa menggunakan statistik devians $G^2$. Model dikatakan tidak menunjukkan indikasi lack of fit apabila p-value lebih besar dari 0,05. Evaluasi kinerja prediksi dilakukan menggunakan aturan probabilitas terbesar, yaitu setiap observasi diprediksi ke kategori dengan probabilitas model paling tinggi. Hasil prediksi kemudian diringkas melalui confusion matrix, akurasi tepat, akurasi toleransi satu tingkat, dan rata-rata jarak ordinal.
+
+# Hasil dan Pembahasan
+
+## Distribusi Variabel Respons
+
+```{r}
+desc_y <- df_model |>
+  dplyr::count(financial_resilience, name = "Frekuensi") |>
+  dplyr::mutate(
+    Proporsi_num = Frekuensi / sum(Frekuensi),
+    Proporsi = pretty_num(Proporsi_num, 3),
+    Persentase = pretty_percent(Proporsi_num, accuracy = 0.01)
+  )
+
+desc_y_show <- desc_y |>
+  dplyr::select(financial_resilience, Frekuensi, Proporsi, Persentase) |>
+  dplyr::mutate(Frekuensi = pretty_num(Frekuensi, 0))
+
+table_clean(desc_y_show, "Tabel 3. Distribusi variabel respons")
+```
+
+<div class="interpret-box">
+Mayoritas responden berada pada kondisi finansial yang relatif rentan. Berdasarkan hasil distribusi, kategori *Very difficult* dan *Somewhat difficult* menjadi kelompok yang secara bersama-sama menunjukkan masih besarnya proporsi responden yang mengalami kesulitan memperoleh dana darurat. Sementara itu, kategori *Not difficult at all* menggambarkan kelompok responden dengan financial resilience paling baik. Distribusi tiga kategori masih cukup seimbang sehingga pemodelan ordinal dapat dilakukan tanpa dominasi ekstrem dari satu kelas respons.
+</div>
+
+```{r, fig.width=9, fig.height=5.6}
+ggplot2::ggplot(desc_y, ggplot2::aes(x = financial_resilience, y = Frekuensi, fill = financial_resilience)) +
+  ggplot2::geom_col(width = 0.68, color = "white", linewidth = 0.8) +
+  ggplot2::geom_text(ggplot2::aes(label = Persentase), vjust = -0.55, fontface = "bold", size = 4.3, color = "#172033") +
+  ggplot2::scale_fill_manual(values = pal_resp) +
+  ggplot2::labs(
+    title = "Distribusi Financial Resilience",
+    subtitle = "Kategori respons disusun dari paling sulit hingga paling resilient",
+    x = NULL,
+    y = "Frekuensi"
+  ) +
+  ggplot2::theme_minimal(base_size = 13) +
+  ggplot2::theme(
+    legend.position = "none",
+    plot.title = ggplot2::element_text(face = "bold", size = 18, color = "#172033"),
+    plot.subtitle = ggplot2::element_text(color = "#64748b"),
+    panel.grid.minor = ggplot2::element_blank()
+  )
+```
+
+```{r}
+desc_country <- df_model |>
+  dplyr::count(economy, financial_resilience, name = "Frekuensi") |>
+  dplyr::group_by(economy) |>
+  dplyr::mutate(
+    Proporsi_num = Frekuensi / sum(Frekuensi),
+    Persentase = pretty_percent(Proporsi_num, accuracy = 0.01)
+  ) |>
+  dplyr::ungroup()
+
+country_table <- desc_country |>
+  dplyr::select(economy, financial_resilience, Frekuensi, Persentase) |>
+  dplyr::mutate(Frekuensi = pretty_num(Frekuensi, 0))
+
+table_clean(country_table, "Tabel 4. Distribusi financial resilience menurut negara", full_width = TRUE)
+```
+
+```{r, fig.width=9, fig.height=6}
+ggplot2::ggplot(desc_country, ggplot2::aes(x = economy, y = Proporsi_num, fill = financial_resilience)) +
+  ggplot2::geom_col(width = 0.72, color = "white", linewidth = 0.4) +
+  ggplot2::coord_flip() +
+  ggplot2::scale_y_continuous(labels = scales::percent) +
+  ggplot2::scale_fill_manual(values = pal_resp) +
+  ggplot2::labs(
+    title = "Komposisi Financial Resilience menurut Negara",
+    subtitle = "Perbedaan antarnegara dikontrol melalui variabel economy",
+    x = NULL,
+    y = "Proporsi",
+    fill = "Kategori"
+  ) +
+  ggplot2::theme_minimal(base_size = 13) +
+  ggplot2::theme(
+    plot.title = ggplot2::element_text(face = "bold", size = 18, color = "#172033"),
+    plot.subtitle = ggplot2::element_text(color = "#64748b"),
+    legend.position = "bottom",
+    panel.grid.minor = ggplot2::element_blank()
+  )
+```
+
+## Pemeriksaan Multikolinearitas
+
+```{r}
+df_vif <- df_model |>
+  dplyr::mutate(y_num = as.numeric(financial_resilience))
+
+vif_formula <- make_formula("y_num", x_model_terms)
+
+vif_lm <- stats::lm(
+  formula = vif_formula,
+  data = df_vif,
+  weights = .case_weight
+)
+
+vif_raw <- car::vif(vif_lm)
+
+if (is.matrix(vif_raw)) {
+  vif_table <- as.data.frame(vif_raw) |>
+    tibble::rownames_to_column("Variabel") |>
+    dplyr::mutate(
+      `Adjusted GVIF` = GVIF^(1 / (2 * Df)),
+      Keputusan = dplyr::case_when(
+        `Adjusted GVIF` >= 10 ~ "Terdapat multikolinearitas tinggi",
+        `Adjusted GVIF` >= 5 ~ "Perlu diperhatikan",
+        TRUE ~ "Tidak terdapat multikolinearitas"
+      )
+    ) |>
+    dplyr::select(Variabel, `Adjusted GVIF`, Keputusan)
+} else {
+  vif_table <- tibble::tibble(
+    Variabel = names(vif_raw),
+    `Adjusted GVIF` = as.numeric(vif_raw),
+    Keputusan = dplyr::case_when(
+      `Adjusted GVIF` >= 10 ~ "Terdapat multikolinearitas tinggi",
+      `Adjusted GVIF` >= 5 ~ "Perlu diperhatikan",
+      TRUE ~ "Tidak terdapat multikolinearitas"
+    )
+  )
+}
+
+vif_show <- vif_table |>
+  dplyr::mutate(`Adjusted GVIF` = pretty_num(`Adjusted GVIF`, 3))
+
+table_clean(vif_show, "Tabel 5. Pemeriksaan multikolinearitas")
+```
+
+<div class="analysis-box">
+Seluruh nilai Adjusted GVIF berada jauh di bawah ambang batas 5. Dengan demikian, tidak ditemukan indikasi multikolinearitas serius pada variabel prediktor maupun kontrol negara. Kondisi ini menunjukkan bahwa estimasi koefisien tidak mengalami inflasi standard error yang berarti, sehingga interpretasi parsial dapat dilakukan dengan lebih andal.
+</div>
+
+## Hasil Estimasi Model Proportional Odds Awal
+
+```{r}
+formula_po <- make_formula("financial_resilience", x_model_terms)
+formula_null <- financial_resilience ~ 1
+formula_country_only <- financial_resilience ~ economy
+
+model_po_polr <- MASS::polr(
+  formula = formula_po,
+  data = df_model,
+  weights = .case_weight,
+  Hess = TRUE,
+  method = "logistic",
+  model = TRUE
+)
+
+model_po_clm <- fit_clm_po(formula_po, df_model)
+model_null_clm <- fit_clm_po(formula_null, df_model)
+model_country_only_clm <- fit_clm_po(formula_country_only, df_model)
+
+coef_po <- tidy_clm(model_po_clm)
+
+coef_po_show <- coef_po |>
+  dplyr::mutate(
+    Estimate = pretty_num(Estimate, 3),
+    OR = pretty_num(OR, 3),
+    `p-value` = pretty_p(`p-value`)
+  ) |>
+  dplyr::select(Parameter, Jenis, Estimate, OR, `p-value`, Keputusan)
+
+table_clean(coef_po_show, "Tabel 6. Hasil estimasi model proportional odds awal", full_width = TRUE)
+```
+
+<div class="interpret-box">
+Pada model PO awal, sebagian besar prediktor signifikan pada taraf 5%. Dengan Kamboja sebagai negara referensi, beberapa negara memiliki odds financial resilience yang lebih tinggi, sedangkan beberapa negara lain lebih rendah. Pendidikan dan kuintil pendapatan menunjukkan pola bertingkat: semakin tinggi pendidikan dan pendapatan, semakin besar kecenderungan responden berada pada kategori financial resilience yang lebih baik. Perilaku menabung juga meningkatkan odds financial resilience, sedangkan tidak memiliki akses internet menurunkannya pada model PO awal. Karena interpretasi ini masih bergantung pada asumsi proportional odds, pemeriksaan asumsi diperlukan sebelum menetapkan model akhir.
+</div>
+
+## Indikasi Pelanggaran Asumsi Proportional Odds
+
+```{r}
+if (requireNamespace("brant", quietly = TRUE)) {
+  brant_out <- tryCatch(
+    brant::brant(model_po_polr),
+    error = function(e) paste("Brant test gagal:", e$message)
+  )
+} else {
+  brant_out <- "Package brant tidak tersedia. Pemeriksaan dilanjutkan menggunakan LRT per prediktor."
+}
+
+brant_out
+```
+
+```{r}
+po_violation_lrt <- purrr::map_dfr(x_core, function(v) {
+  nominal_v <- make_nominal_formula(v)
+
+  candidate <- fit_clm_with_warnings(
+    formula = formula_po,
+    nominal_formula = nominal_v,
+    data_input = df_model
+  )
+
+  if (is.null(candidate$model)) {
+    return(tibble::tibble(
+      Prediktor = v,
+      LR = NA_real_,
+      df = NA_real_,
+      `p-value` = NA_real_,
+      Keputusan = "Tidak dapat diuji"
+    ))
+  }
+
+  ll_base <- as.numeric(stats::logLik(model_po_clm))
+  ll_nom <- as.numeric(stats::logLik(candidate$model))
+  df_base <- attr(stats::logLik(model_po_clm), "df")
+  df_nom <- attr(stats::logLik(candidate$model), "df")
+
+  LR <- 2 * (ll_nom - ll_base)
+  df_diff <- df_nom - df_base
+  p <- stats::pchisq(LR, df = df_diff, lower.tail = FALSE)
+
+  tibble::tibble(
+    Prediktor = v,
+    LR = LR,
+    df = df_diff,
+    `p-value` = p,
+    Keputusan = dplyr::if_else(p < 0.05, "Terindikasi melanggar", "Tidak terindikasi")
+  )
+}) |>
+  dplyr::arrange(`p-value`)
+
+po_violation_show <- po_violation_lrt |>
+  dplyr::mutate(
+    LR = pretty_num(LR, 3),
+    df = pretty_num(df, 0),
+    `p-value` = pretty_p(`p-value`)
+  )
+
+table_clean(po_violation_show, "Tabel 7. Indikasi pelanggaran asumsi proportional odds")
+```
+
+<div class="limit-box">
+Hasil pemeriksaan menunjukkan bahwa asumsi proportional odds tidak sepenuhnya terpenuhi. Beberapa prediktor memiliki p-value kurang dari 0,05, sehingga pengaruhnya tidak dapat diasumsikan konstan pada seluruh batas kategori respons. Temuan ini menjadi dasar penggunaan PPOM sebagai model akhir.
+</div>
+
+## Perbandingan Kandidat Model
+
+```{r}
+violating_vars <- po_violation_lrt |>
+  dplyr::filter(!is.na(`p-value`), `p-value` < 0.05) |>
+  dplyr::arrange(`p-value`) |>
+  dplyr::pull(Prediktor)
+
+top1 <- violating_vars[1:min(1, length(violating_vars))]
+top2 <- violating_vars[1:min(2, length(violating_vars))]
+top3 <- violating_vars[1:min(3, length(violating_vars))]
+
+candidate_sets <- list(
+  PO = character(0),
+  PPOM_top1 = top1,
+  PPOM_top2 = top2,
+  PPOM_top3 = top3,
+  PPOM_saved = intersect(c("saved"), x_core),
+  PPOM_age = intersect(c("age"), x_core),
+  PPOM_internetaccess = intersect(c("internetaccess"), x_core),
+  PPOM_saved_age = intersect(c("saved", "age"), x_core),
+  PPOM_saved_internetaccess = intersect(c("saved", "internetaccess"), x_core),
+  PPOM_age_saved_internetaccess = intersect(c("age", "saved", "internetaccess"), x_core)
+)
+
+candidate_key <- purrr::map_chr(candidate_sets, ~ paste(sort(unique(.x)), collapse = "+"))
+candidate_sets <- candidate_sets[!duplicated(candidate_key)]
+
+candidate_models <- list()
+candidate_rows <- list()
+
+for (nm in names(candidate_sets)) {
+  nom_vars <- unique(candidate_sets[[nm]])
+  nom_formula <- make_nominal_formula(nom_vars)
+
+  fit_obj <- fit_clm_with_warnings(
+    formula = formula_po,
+    nominal_formula = nom_formula,
+    data_input = df_model
+  )
+
+  candidate_models[[nm]] <- fit_obj$model
+
+  if (is.null(fit_obj$model)) {
+    candidate_rows[[nm]] <- tibble::tibble(
+      Model = nm,
+      `Efek non-proporsional` = paste(nom_vars, collapse = ", "),
+      AIC = NA_real_,
+      BIC = NA_real_,
+      LR = NA_real_,
+      `p-value` = NA_real_
+    )
+  } else {
+    ll_candidate <- as.numeric(stats::logLik(fit_obj$model))
+    df_candidate <- attr(stats::logLik(fit_obj$model), "df")
+    ll_po <- as.numeric(stats::logLik(model_po_clm))
+    df_po <- attr(stats::logLik(model_po_clm), "df")
+
+    LR <- 2 * (ll_candidate - ll_po)
+    df_diff <- df_candidate - df_po
+    p_lr <- ifelse(df_diff > 0, stats::pchisq(LR, df = df_diff, lower.tail = FALSE), NA_real_)
+
+    candidate_rows[[nm]] <- tibble::tibble(
+      Model = nm,
+      `Efek non-proporsional` = paste(nom_vars, collapse = ", "),
+      AIC = stats::AIC(fit_obj$model),
+      BIC = stats::BIC(fit_obj$model),
+      LR = LR,
+      `p-value` = p_lr
+    )
+  }
+}
+
+candidate_summary <- dplyr::bind_rows(candidate_rows) |>
+  dplyr::arrange(AIC)
+
+eligible <- candidate_summary |>
+  dplyr::filter(is.finite(AIC))
+
+chosen_candidate <- eligible$Model[which.min(eligible$AIC)]
+model_final <- candidate_models[[chosen_candidate]]
+chosen_nominal_vars <- candidate_sets[[chosen_candidate]]
+final_model_type <- ifelse(length(chosen_nominal_vars) > 0, "Partial Proportional Odds", "Proportional Odds")
+
+candidate_show <- candidate_summary |>
+  dplyr::mutate(
+    AIC = pretty_num(AIC, 1),
+    BIC = pretty_num(BIC, 1),
+    LR = pretty_num(LR, 3),
+    `p-value` = pretty_p(`p-value`),
+    `Efek non-proporsional` = dplyr::if_else(`Efek non-proporsional` == "", "-", `Efek non-proporsional`)
+  )
+
+table_clean(candidate_show, "Tabel 8. Perbandingan kandidat model", full_width = TRUE)
+```
+
+<div class="analysis-box">
+Berdasarkan nilai AIC terkecil, model akhir yang terpilih adalah **`r chosen_candidate`**. Variabel yang diperlakukan sebagai efek non-proporsional adalah **`r paste(chosen_nominal_vars, collapse = ", ")`**. Pemilihan ini menunjukkan bahwa model yang lebih fleksibel memberikan kecocokan lebih baik dibandingkan model PO awal.
+</div>
+
+## Perbandingan Model Regresi Logistik Ordinal
+
+```{r}
+lrt_po_vs_final <- lr_test(
+  model_reduced = model_po_clm,
+  model_full = model_final,
+  label = "PO vs PPOM"
+)
+
+model_comparison <- tibble::tibble(
+  Model = c("PO", "PPOM Final"),
+  AIC = c(stats::AIC(model_po_clm), stats::AIC(model_final)),
+  `Efek Non-Proporsional` = c("-", paste(chosen_nominal_vars, collapse = ", "))
+) |>
+  dplyr::mutate(AIC = pretty_num(AIC, 2))
+
+table_clean(model_comparison, "Tabel 9. Perbandingan model regresi logistik ordinal")
+```
+
+<div class="interpret-box">
+Model PPOM Final memiliki nilai AIC lebih rendah dibandingkan model PO. Dengan demikian, PPOM Final dipilih sebagai model terbaik dalam penelitian ini. Konsekuensinya, variabel yang terpilih sebagai efek non-proporsional diinterpretasikan secara spesifik pada setiap batas kategori respons.
+</div>
+
+## Pseudo R-square Model Akhir
+
+```{r}
+ll_null <- as.numeric(stats::logLik(model_null_clm))
+ll_final <- as.numeric(stats::logLik(model_final))
+n_final <- stats::nobs(model_final)
+
+mcfadden_r2 <- 1 - (ll_final / ll_null)
+cox_snell_r2 <- 1 - exp((2 / n_final) * (ll_null - ll_final))
+nagelkerke_r2 <- cox_snell_r2 / (1 - exp((2 / n_final) * ll_null))
+
+pseudo_r2_table <- tibble::tibble(
+  Ukuran = c(
+    "McFadden Pseudo R-square",
+    "Cox and Snell Pseudo R-square",
+    "Nagelkerke Pseudo R-square"
+  ),
+  Nilai = pretty_num(c(mcfadden_r2, cox_snell_r2, nagelkerke_r2), 4)
+)
+
+table_clean(pseudo_r2_table, "Tabel 10. Pseudo R-square model akhir")
+```
+
+<div class="analysis-box">
+Nilai ini menunjukkan seberapa besar peningkatan kecocokan model akhir dibandingkan model null. McFadden Pseudo R-square model akhir adalah **`r pretty_num(mcfadden_r2, 4)`**.
+</div>
+
+## Uji Kecocokan Model
+
+```{r}
+gof_deviance <- deviance_gof_grouped(
+  model = model_final,
+  data_input = df_model,
+  x_terms = x_model_terms,
+  y_name = "financial_resilience"
+)
+
+gof_table <- gof_deviance |>
+  dplyr::transmute(
+    `Statistik G2` = pretty_num(Statistik, 3),
+    df = pretty_num(df, 0),
+    `p-value` = pretty_p(`p-value`),
+    Keputusan = Keputusan
+  )
+
+table_clean(gof_table, "Tabel 11. Uji kecocokan model")
+```
+
+<div class="analysis-box">
+Uji kecocokan model digunakan untuk memeriksa apakah model PPOM telah mampu menggambarkan pola data dengan baik. Jika p-value lebih besar dari 0,05, maka tidak terdapat indikasi *lack of fit*. Dengan demikian, model akhir dapat digunakan untuk menjelaskan hubungan antara prediktor dan tingkat financial resilience.
+</div>
+
+## Uji Signifikansi Parameter
+
+### Uji Simultan
+
+```{r}
+lr_final_vs_null <- lr_test(
+  model_reduced = model_null_clm,
+  model_full = model_final,
+  label = "Model akhir vs model null"
+)
+
+lr_simultan_show <- lr_final_vs_null |>
+  dplyr::transmute(
+    LR = pretty_num(LR, 3),
+    df = pretty_num(df, 0),
+    `p-value` = pretty_p(`p-value`),
+    Keputusan = Keputusan
+  )
+
+table_clean(lr_simultan_show, "Tabel 12. Uji signifikansi simultan")
+```
+
+<div class="interpret-box">
+Hasil uji simultan menunjukkan bahwa model akhir signifikan dalam menjelaskan financial resilience. Artinya, variabel prediktor yang digunakan secara bersama-sama memiliki kontribusi terhadap variasi tingkat financial resilience responden.
+</div>
+
+### Uji Parsial
+
+```{r}
+coef_final <- tidy_clm(model_final)
+
+partial_table <- coef_final |>
+  dplyr::filter(Jenis != "Cutpoint") |>
+  dplyr::mutate(
+    Estimate = pretty_num(Estimate, 3),
+    `p-value` = pretty_p(`p-value`)
+  ) |>
+  dplyr::select(Parameter, Jenis, Estimate, `p-value`, Keputusan)
+
+table_clean(partial_table, "Tabel 13. Uji parsial parameter model akhir", full_width = TRUE)
+```
+
+<div class="analysis-box">
+Hasil uji parsial menunjukkan bahwa sebagian besar prediktor berpengaruh signifikan terhadap financial resilience pada taraf 5%. Pada efek proporsional, interpretasi berlaku konstan pada seluruh batas kategori. Pada efek non-proporsional, signifikansi dan arah pengaruh dibaca berdasarkan masing-masing threshold, sehingga pola pengaruhnya dapat berbeda antara batas *Very difficult* versus *Somewhat difficult* dan batas *Somewhat difficult* versus *Not difficult at all*.
+</div>
+
+## Odds Ratio Partial Proportional Odds Model
+
+```{r}
+or_table <- coef_final |>
+  dplyr::filter(Jenis != "Cutpoint") |>
+  dplyr::mutate(
+    Estimate_num = Estimate_model,
+    OR_asli_num = OR_asli,
+    OR_akhir_num = OR_akhir,
+    Estimate = pretty_num(Estimate_model, 3),
+    `OR asli` = pretty_num(OR_asli, 3),
+    `OR akhir (non-prop.)` = dplyr::if_else(
+      Jenis == "Efek non-proporsional",
+      pretty_num(OR_akhir, 3),
+      "-"
+    ),
+    `CL-lower` = pretty_num(exp(Estimate_model - 1.96 * `Std. Error`), 3),
+    `CL-upper` = pretty_num(exp(Estimate_model + 1.96 * `Std. Error`), 3)
+  ) |>
+  dplyr::select(Parameter, Estimate, `OR asli`, `OR akhir (non-prop.)`, `CL-lower`, `CL-upper`)
+
+table_clean(or_table, "Tabel 14. Odds ratio Partial Proportional Odds Model", full_width = TRUE)
+```
+
+```{r}
+ref_vars <- c("economy", "educ", "inc_q", "emp_in", "urbanicity_f2f", "saved", "internetaccess")
+
+reference_table <- tibble::tibble(
+  Variabel = ref_vars,
+  `Kategori referensi` = purrr::map_chr(ref_vars, ~ levels(df_model[[.x]])[1]),
+  Estimate = pretty_num(0, 3),
+  OR = pretty_num(exp(0), 3),
+  Keterangan = "Tidak ditampilkan sebagai koefisien karena menjadi kategori pembanding"
+)
+
+table_clean(reference_table, "Tabel 15. Kategori referensi dalam model", full_width = TRUE)
+```
+
+<div class="interpret-box">
+Tabel mempertahankan **Estimate**, **OR asli**, dan **CL-lower/CL-upper** sesuai output sebenarnya `ordinal::clm`. Kolom **OR akhir (non-prop.)** hanya ditampilkan pada baris efek non-proporsional untuk membantu interpretasi arah financial resilience yang lebih tinggi. Nilai tersebut dihitung sebagai `exp(-Estimate)` atau kebalikan dari OR asli, karena parameter non-proporsional pada komponen `nominal` berada pada sisi threshold. Confidence interval yang ditampilkan tetap milik OR asli, sehingga tidak dicampur dengan confidence interval OR akhir. Untuk efek proporsional, interpretasi tetap menggunakan OR asli.
+</div>
+
+Secara substantif, beberapa pola utama dapat ditarik dari tabel OR. Variabel negara menunjukkan bahwa terdapat perbedaan financial resilience antarnegara setelah variabel individu dikontrol. Usia memiliki asosiasi positif, sehingga semakin tinggi usia responden, semakin besar odds untuk berada pada kategori financial resilience yang lebih baik. Kuintil pendapatan memperlihatkan pola meningkat secara konsisten; kelompok pendapatan yang lebih tinggi memiliki odds lebih besar dibandingkan kelompok termiskin. Responden yang berada di luar angkatan kerja cenderung memiliki odds financial resilience lebih rendah, sedangkan responden yang memiliki tabungan cenderung memiliki odds lebih tinggi.
+
+Untuk variabel non-proporsional, pendidikan, wilayah tempat tinggal, dan akses internet menunjukkan pola yang tidak konstan antar-threshold. Pada baris non-proporsional, interpretasi substantif menggunakan kolom OR akhir (non-prop.) agar arahnya konsisten sebagai kecenderungan menuju financial resilience yang lebih tinggi. Dengan cara baca tersebut, pendidikan yang lebih tinggi cenderung berkaitan dengan financial resilience yang lebih baik, sedangkan tidak memiliki akses internet cenderung berkaitan dengan financial resilience yang lebih rendah. Temuan ini memperkuat alasan penggunaan PPOM sebagai model akhir.
+
+```{r, fig.width=9, fig.height=7}
+coef_plot <- coef_final |>
+  dplyr::filter(Jenis != "Cutpoint") |>
+  dplyr::mutate(
+    Parameter = stringr::str_replace_all(Parameter, "`", ""),
+    Parameter = stringr::str_replace_all(Parameter, "\\.", " pada "),
+    Jenis = factor(Jenis, levels = c("Efek proporsional", "Efek non-proporsional")),
+    OR_plot = dplyr::if_else(Jenis == "Efek non-proporsional", OR_akhir, OR_asli),
+    CI_plot_lower = dplyr::if_else(Jenis == "Efek non-proporsional", 1 / `CI 97.5%`, `CI 2.5%`),
+    CI_plot_upper = dplyr::if_else(Jenis == "Efek non-proporsional", 1 / `CI 2.5%`, `CI 97.5%`)
+  )
+
+ggplot2::ggplot(
+  coef_plot,
+  ggplot2::aes(
+    x = reorder(Parameter, OR_plot),
+    y = OR_plot,
+    ymin = CI_plot_lower,
+    ymax = CI_plot_upper,
+    color = Jenis,
+    shape = Keputusan
+  )
+) +
+  ggplot2::geom_hline(yintercept = 1, linetype = "dashed", color = "#64748b", linewidth = 0.8) +
+  ggplot2::geom_errorbar(width = 0.18, linewidth = 0.85, alpha = 0.9) +
+  ggplot2::geom_point(size = 3.4) +
+  ggplot2::coord_flip() +
+  ggplot2::scale_color_manual(values = c("Efek proporsional" = "#1e3a8a", "Efek non-proporsional" = "#f97316")) +
+  ggplot2::labs(
+    title = "Odds Ratio Model Akhir",
+    subtitle = "Efek non-proporsional diplot menggunakan OR akhir agar arah interpretasi konsisten",
+    x = NULL,
+    y = "Odds Ratio",
+    color = "Jenis efek",
+    shape = "Keputusan"
+  ) +
+  ggplot2::theme_minimal(base_size = 13) +
+  ggplot2::theme(
+    plot.title = ggplot2::element_text(face = "bold", size = 18, color = "#172033"),
+    plot.subtitle = ggplot2::element_text(color = "#64748b"),
+    legend.position = "bottom",
+    panel.grid.minor = ggplot2::element_blank()
+  )
+```
+
+## Hasil Confusion Matrix
+
+```{r}
+prob_final <- predict_probs_clm(model_final, df_model)
+y_levels <- levels(df_model$financial_resilience)
+pred_class <- make_pred_class(prob_final, y_levels)
+
+class_metrics <- ordinal_classification_metrics(
+  actual = df_model$financial_resilience,
+  predicted = pred_class
+)
+
+class_metrics_show <- class_metrics |>
+  dplyr::mutate(
+    `Akurasi tepat` = pretty_percent(`Akurasi tepat`, accuracy = 0.01),
+    `Akurasi toleransi satu tingkat` = pretty_percent(`Akurasi toleransi satu tingkat`, accuracy = 0.01),
+    `Rata-rata jarak ordinal` = pretty_num(`Rata-rata jarak ordinal`, 3)
+  ) |>
+  tidyr::pivot_longer(cols = dplyr::everything(), names_to = "Metrik", values_to = "Nilai")
+
+table_clean(class_metrics_show, "Tabel 16. Evaluasi klasifikasi ordinal")
+```
+
+<div class="analysis-box">
+Hasil evaluasi klasifikasi menunjukkan kemampuan prediksi tepat berada pada tingkat sedang. Namun, akurasi toleransi satu tingkat biasanya jauh lebih tinggi, yang berarti sebagian besar kesalahan prediksi hanya berbeda maksimal satu kategori ordinal dari kategori aktual. Oleh karena itu, model PPOM lebih tepat diposisikan sebagai model inferensial atau konfirmatori untuk menjelaskan asosiasi antarvariabel, bukan sebagai alat prediksi individual yang presisi.
+</div>
+
+```{r}
+conf_mat <- caret::confusionMatrix(
+  data = factor(pred_class, levels = y_levels, ordered = TRUE),
+  reference = df_model$financial_resilience
+)
+
+conf_tbl <- as.data.frame(conf_mat$table)
+
+table_clean(conf_tbl, "Tabel 17. Confusion matrix aktual dan prediksi")
+```
+
+```{r, fig.width=9, fig.height=6}
+ggplot2::ggplot(conf_tbl, ggplot2::aes(x = Reference, y = Prediction, fill = Freq)) +
+  ggplot2::geom_tile(color = "white", linewidth = 1) +
+  ggplot2::geom_text(ggplot2::aes(label = Freq), size = 5, fontface = "bold", color = "#172033") +
+  ggplot2::scale_fill_gradientn(colors = c("#f8fbff", "#eaf2ff", "#8b5cf6", "#1e3a8a")) +
+  ggplot2::labs(
+    title = "Confusion Matrix Model Akhir",
+    subtitle = "Perbandingan kategori aktual dan hasil prediksi",
+    x = "Aktual",
+    y = "Prediksi",
+    fill = "Frekuensi"
+  ) +
+  ggplot2::theme_minimal(base_size = 13) +
+  ggplot2::theme(
+    plot.title = ggplot2::element_text(face = "bold", size = 18, color = "#172033"),
+    plot.subtitle = ggplot2::element_text(color = "#64748b"),
+    panel.grid = ggplot2::element_blank()
+  )
+```
+
+# Diskusi
+
+Penelitian ini bertujuan mengonfirmasi hubungan antara karakteristik demografis, sosial-ekonomi, perilaku keuangan, akses digital, dan tingkat financial resilience di beberapa negara ASEAN menggunakan pendekatan regresi logistik ordinal. Secara umum, hasil analisis menunjukkan bahwa financial resilience tidak hanya berbeda antarindividu, tetapi juga memperlihatkan variasi antarnegara. Oleh karena itu, variabel `economy` dimasukkan sebagai kontrol negara dalam model akhir.
+
+Model PO menunjukkan bahwa asumsi proportional odds tidak sepenuhnya terpenuhi. Dengan kata lain, pengaruh sebagian prediktor tidak konstan pada seluruh batas kategori financial resilience. Temuan ini menunjukkan bahwa model PO terlalu membatasi struktur hubungan antarvariabel. PPOM kemudian digunakan sebagai model akhir karena lebih fleksibel dalam menangkap variasi pengaruh prediktor pada setiap threshold kategori respons.
+
+Hasil perbandingan model menunjukkan bahwa PPOM memberikan nilai AIC yang lebih rendah dibandingkan model PO. Uji LRT juga menunjukkan bahwa model yang lebih fleksibel memberikan peningkatan kecocokan yang signifikan. Dengan demikian, dari sisi konfirmatori, penggunaan PPOM dapat dibenarkan karena model ini lebih sesuai untuk menjelaskan hubungan antara prediktor dan financial resilience ketika asumsi proportional odds tidak sepenuhnya terpenuhi.
+
+Secara substantif, terdapat beberapa pola penting. Pertama, konteks negara berperan dalam menjelaskan financial resilience. Perbedaan antarnegara dapat merepresentasikan variasi kondisi ekonomi, infrastruktur keuangan, kesempatan kerja, dan lingkungan sosial yang memengaruhi kemampuan individu memperoleh dana darurat. Kedua, usia berasosiasi positif dengan financial resilience. Individu yang lebih tua kemungkinan memiliki pengalaman ekonomi, jaringan sosial, atau akumulasi sumber daya yang lebih besar dibandingkan individu yang lebih muda.
+
+Ketiga, tingkat pendapatan memiliki hubungan yang konsisten dengan financial resilience. Responden pada kuintil pendapatan lebih tinggi cenderung memiliki odds lebih besar untuk berada pada kategori financial resilience yang lebih baik dibandingkan responden pada kuintil pendapatan terendah. Temuan ini menguatkan bahwa kapasitas ekonomi rumah tangga merupakan faktor penting dalam kemampuan menghadapi kebutuhan dana darurat.
+
+Keempat, status pekerjaan juga berhubungan dengan financial resilience. Responden yang berada di luar angkatan kerja cenderung memiliki financial resilience lebih rendah dibandingkan responden yang berada dalam angkatan kerja. Kelima, perilaku menabung terbukti berasosiasi positif dengan financial resilience. Tabungan dapat berfungsi sebagai buffer atau cadangan keuangan ketika individu menghadapi kebutuhan mendesak.
+
+Keenam, pendidikan, wilayah tempat tinggal, dan akses internet muncul sebagai efek non-proporsional dalam model akhir. Artinya, pengaruh variabel-variabel tersebut tidak sama pada setiap batas kategori financial resilience. Untuk pendidikan, hasil ini menunjukkan bahwa perbedaan pendidikan tidak hanya memengaruhi financial resilience secara umum, tetapi efeknya dapat berbeda ketika membedakan kelompok yang sangat sulit memperoleh dana darurat dari kelompok lainnya dibandingkan ketika membedakan kelompok yang sudah lebih resilient. Demikian pula, akses internet dan wilayah tempat tinggal menunjukkan pola pengaruh yang tidak sepenuhnya konstan antarlevel respons. Hal ini mengindikasikan bahwa hubungan antara karakteristik sosial-digital dan financial resilience bersifat lebih kompleks daripada yang diasumsikan oleh model PO.
+
+Dari sisi evaluasi model, hasil klasifikasi menunjukkan bahwa akurasi tepat model berada pada tingkat sedang. Namun, akurasi toleransi satu tingkat tinggi menunjukkan sebagian besar kesalahan prediksi masih berada dekat dengan kategori aktual. Dengan demikian, model ini lebih tepat digunakan sebagai model inferensial dan konfirmatori, bukan sebagai alat prediksi kategori individu yang presisi.
+
+<div class="limit-box">
+Keterbatasan utama penelitian ini adalah data yang digunakan bersifat observasional, sehingga hasil analisis tidak dapat langsung diinterpretasikan sebagai hubungan kausal. Selain itu, meskipun PPOM lebih fleksibel daripada PO, interpretasi efek non-proporsional perlu dilakukan dengan hati-hati karena koefisiennya berbeda pada setiap threshold respons.
+</div>
+
+# Kesimpulan
+
+<div class="interpret-box">
+Berdasarkan hasil analisis, financial resilience individu di beberapa negara ASEAN berkaitan dengan kombinasi faktor negara, demografis, sosial-ekonomi, perilaku keuangan, dan akses digital. Model PO tidak memenuhi asumsi proportional odds secara penuh, sehingga PPOM digunakan sebagai model akhir.
+</div>
+
+Secara simultan, model akhir signifikan dalam menjelaskan variasi financial resilience. Variabel `economy`, `age`, `inc_q`, `emp_in`, `saved`, `educ`, `urbanicity_f2f`, dan `internetaccess` memiliki peran dalam menjelaskan tingkat financial resilience. Pendapatan yang lebih tinggi, usia yang lebih tua, dan perilaku menabung cenderung berkaitan dengan financial resilience yang lebih baik, sedangkan berada di luar angkatan kerja berkaitan dengan financial resilience yang lebih rendah.
+
+Temuan penting lainnya adalah bahwa `educ`, `urbanicity_f2f`, dan `internetaccess` memiliki efek non-proporsional pada model akhir. Hal ini menunjukkan bahwa pengaruh ketiga variabel tersebut berbeda pada setiap batas kategori financial resilience. Dengan demikian, PPOM memberikan pemahaman yang lebih kaya dibandingkan model PO karena mampu menangkap kompleksitas hubungan antarvariabel pada respons ordinal.
+
+Secara keseluruhan, hasil penelitian ini mendukung pendekatan konfirmatori bahwa karakteristik sosial-ekonomi dan akses terhadap sumber daya berhubungan dengan kemampuan individu menghadapi kebutuhan keuangan darurat. Namun, karena data bersifat observasional, hasil ini perlu ditafsirkan sebagai asosiasi statistik, bukan bukti kausal.
+
+# Referensi
+
+Demirgüç-Kunt, A., Klapper, L., Singer, D., & Ansar, S. (2022). The Global Findex Database 2021: Financial Inclusion, Digital Payments, and Resilience in the Age of COVID-19. Washington, DC: World Bank.
+
+Esquivias, M. A., Sethi, N., Ramandha, M. D., & Jayanti, A. D. (2021). Financial inclusion dynamics in Southeast Asia: An empirical investigation on three countries. Business Strategy & Development, 4(2), 203–215.
+
+McCullagh, P. (1980). Regression models for ordinal data. Journal of the Royal Statistical Society: Series B, 42(2), 109–142.
+
+Williams, R. (2006). Generalized ordered logit/partial proportional odds models for ordinal dependent variables. The Stata Journal, 6(1), 58–82.
+
+Peterson, B., & Harrell, F. E. (1990). Partial proportional odds models for ordinal response variables. Journal of the Royal Statistical Society: Series C, 39(2), 205–217.
+
+Wang, H. (2024). Ordinal Logistic Regression Analysis in Effective Teaching Practices. Journal of Mathematics and Statistics, 20(1), 13–17.

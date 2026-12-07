@@ -1,0 +1,36 @@
+# Changelog
+
+Every commit to this repository, newest first. [Bahasa Indonesia](CHANGELOG.id.md)
+
+Status: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
+
+## Contents
+
+- [2026-12-07: Initial analysis and interactive dashboard](#2026-12-07-initial-analysis-and-interactive-dashboard)
+
+## 2026-12-07: Initial analysis and interactive dashboard
+
+First version of the repository: the R Markdown analysis of financial resilience in six ASEAN countries with a Partial Proportional Odds Model, its results as JSON, and an interactive bilingual dashboard. The Global Findex microdata are not included because of the World Bank's terms; the README explains how to obtain them.
+
+### What changed
+
+- **Analysis (`analysis/AnalisisFinancialResilience.Rmd`):** data cleaning, VIF, PO model, Brant test and per-predictor LRT, ten candidate PPOMs, odds ratios, fit tests, and classification metrics.
+- **Results (`data/results.json`):** every table the dashboard shows, taken from the knitted R output, plus the final-model cutpoints from `coef(model_final)` for the simulator.
+- **Dashboard (`dashboard/index.html`):** eight tabs (overview, countries, respondent profiles, model choice, odds ratios, simulator, model accuracy, data and method), ID/EN and light/dark toggles, chart/table switch on each card, keyboard-operable tabs, and loading and error states. Plain HTML, CSS, and SVG with no libraries.
+- **Check (`tests/check_data.py`):** checks the results for internal consistency and, when the cleaned microdata are present, recomputes the response counts and the confusion matrix from the data.
+- **Docs:** English and Indonesian READMEs and changelogs.
+
+<details><summary>Changed files (10)</summary>
+
+- `A` `.gitignore` — ignores the microdata CSV, knitted HTML, and R session files
+- `A` `CHANGELOG.id.md` — Indonesian change history
+- `A` `CHANGELOG.md` — English change history
+- `A` `README.id.md` — Indonesian overview, findings, dashboard guide, and run steps
+- `A` `README.md` — English overview, findings, dashboard guide, and run steps
+- `A` `analysis/AnalisisFinancialResilience.Rmd` — full analysis in R Markdown
+- `A` `dashboard/index.html` — interactive dashboard
+- `A` `data/results.json` — model results read by the dashboard
+- `A` `index.html` — redirects the site root to the dashboard
+- `A` `tests/check_data.py` — consistency check for the results and the dashboard
+
+</details>
