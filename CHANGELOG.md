@@ -6,9 +6,28 @@ Status: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-07: Initial analysis and interactive dashboard](#2026-12-07-initial-analysis-and-interactive-dashboard)
+- [2026-12-08 — Neutral middle step on the response scale and ladder cursor](#2026-12-08-neutral-middle-step-on-the-response-scale-and-ladder-cursor)
+- [`870a17e` · 2026-12-07 — Initial analysis and interactive dashboard](#870a17e-2026-12-07-initial-analysis-and-interactive-dashboard)
 
-## 2026-12-07: Initial analysis and interactive dashboard
+## 2026-12-08: Neutral middle step on the response scale and ladder cursor
+
+Made the middle answer category a true neutral so the brick, grey, pine scale no longer passes through a muddy brown, and added a ladder cursor.
+
+### What changed
+
+- **Diverging scale (`dashboard/index.html`):** **Agak sulit / Somewhat difficult** moved from warm brown-grey (#9A9284 light, #6F6A61 dark) to cool neutral (#A3A8A5 / #5E6663); label text contrast kept.
+- **Tooltip (`dashboard/index.html`):** Esc hides the chart tooltip.
+- **Custom cursor (`dashboard/index.html`):** SVG data-URI cursor with a hover variant for links and buttons; text fields keep the text cursor and touch screens never show it.
+
+### Changed files (3)
+
+- `M` `CHANGELOG.md` — Backfilled the previous commit hash and added this entry
+- `M` `CHANGELOG.id.md` — Backfilled the previous commit hash and added this entry (Indonesian)
+- `M` `dashboard/index.html` — Neutral middle colour, ladder cursor, Esc hides tooltip
+
+---
+
+## `870a17e` (2026-12-07): Initial analysis and interactive dashboard
 
 First version of the repository: the R Markdown analysis of financial resilience in six ASEAN countries with a Partial Proportional Odds Model, its results as JSON, and an interactive bilingual dashboard. The Global Findex microdata are not included because of the World Bank's terms; the README explains how to obtain them.
 

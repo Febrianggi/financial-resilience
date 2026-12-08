@@ -6,9 +6,28 @@ Status: `A` Ditambah · `M` Diubah · `D` Dihapus · `R` Diganti nama
 
 ## Daftar Isi
 
-- [2026-12-07: Analisis awal dan dasbor interaktif](#2026-12-07-analisis-awal-dan-dasbor-interaktif)
+- [2026-12-08 — Langkah tengah netral pada skala jawaban dan kursor tangga](#2026-12-08-langkah-tengah-netral-pada-skala-jawaban-dan-kursor-tangga)
+- [`870a17e` · 2026-12-07 — Analisis awal dan dasbor interaktif](#870a17e-2026-12-07-analisis-awal-dan-dasbor-interaktif)
 
-## 2026-12-07: Analisis awal dan dasbor interaktif
+## 2026-12-08: Langkah tengah netral pada skala jawaban dan kursor tangga
+
+Menjadikan kategori jawaban tengah netral sungguhan agar skala bata, abu, pinus tidak lagi melewati cokelat keruh, dan menambahkan kursor tangga.
+
+### Ringkasan perubahan
+
+- **Skala divergen (`dashboard/index.html`):** **Agak sulit** berganti dari abu-cokelat hangat (#9A9284 terang, #6F6A61 gelap) ke netral sejuk (#A3A8A5 / #5E6663); kontras teks label tetap terjaga.
+- **Tooltip (`dashboard/index.html`):** Esc menyembunyikan tooltip grafik.
+- **Kursor kustom (`dashboard/index.html`):** kursor SVG data-URI dengan varian hover untuk tautan dan tombol; kolom teks tetap memakai kursor teks dan layar sentuh tidak menampilkannya.
+
+### Berkas berubah (3)
+
+- `M` `CHANGELOG.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini
+- `M` `CHANGELOG.id.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini (bahasa Indonesia)
+- `M` `dashboard/index.html` — Warna tengah netral, kursor tangga, Esc menyembunyikan tooltip
+
+---
+
+## `870a17e` (2026-12-07): Analisis awal dan dasbor interaktif
 
 Versi pertama repositori: analisis R Markdown tentang ketahanan finansial di enam negara ASEAN dengan Partial Proportional Odds Model, hasilnya dalam JSON, dan dasbor interaktif dua bahasa. Data mikro Global Findex tidak disertakan karena ketentuan World Bank; README menjelaskan cara memperolehnya.
 
