@@ -18,7 +18,7 @@ How easily can adults in Cambodia, Indonesia, Lao PDR, Malaysia, Singapore, and 
   - Tertiary education raises the odds at both boundaries (2.42 and 2.69).
   - Living in an urban area helps only at the first boundary (1.19, `p` = 0.029); at the second boundary it is not significant.
 - **Why a PPOM.** The Brant test rejects the proportional odds assumption (omnibus chi-square **191.46**, df 16, `p` < 0.001). Freeing area, education, and internet access lowers the AIC from 10,214.50 (PO) to **10,192.18** (LR = 30.32, df 4, `p` < 0.001).
-- **Fit and accuracy.** Joint LR test 1,625.52 (df 20, `p` < 0.001); McFadden pseudo R² 0.138, Nagelkerke 0.293. Exact classification accuracy is 52.45%, but 95.04% of predictions are within one category, so the model is better at explaining associations than at predicting individuals.
+- **Fit and accuracy.** Joint LR test 1,625.52 (df 20, `p` < 0.001); McFadden pseudo R² 0.138, Nagelkerke 0.293. The unweighted in-sample comparison uses the same 5,359 estimation rows. PPOM achieves 52.45% exact accuracy, 0.525 mean absolute ordinal distance (MAD) and 95.04% within one level. Always choosing the middle category gives 39.15%, 0.609 and 100%, respectively. With three categories the last criterion is automatic for that baseline. Generalization remains untested.
 
 All results are associations from observational survey data, not causal effects.
 
@@ -66,7 +66,7 @@ Cleaning: 5,424 observations; answers other than codes 1 to 3 (don't know, refus
 3. **Assumption check:** Brant test and a likelihood ratio test per predictor (PO model against the same model with that predictor non-proportional).
 4. **Partial proportional odds model:** non-proportional predictors `z` get their own coefficients at each boundary, `logit P(Y <= j | x, z) = alpha_j + z'gamma_j - x'beta`. Ten candidate sets are compared, and the smallest AIC is chosen (`PPOM_top3`: area, education, internet access).
 5. **Inference and fit:** joint LR test against the null model, Wald tests, odds ratios with 95% confidence intervals, McFadden, Cox and Snell, and Nagelkerke pseudo R², and a grouped deviance G² test.
-6. **Classification:** each respondent is assigned the category with the highest predicted probability; exact accuracy, within-one-level accuracy, and mean ordinal distance.
+6. **Classification:** each respondent is assigned the category with the highest predicted probability; exact accuracy, within-one-level accuracy, and mean ordinal distance. All metrics are unweighted and in-sample.
 
 For non-proportional effects, `ordinal::clm` puts the coefficient on the threshold side, so the dashboard shows the final OR `exp(-estimate)` to read it in the same direction as the proportional effects, together with the inverted confidence interval. The cutpoints of the final model are not printed in the report; the simulator uses the values from `coef(model_final)`, which a separate refit reproduced together with the AIC (10,192.18) and every reported coefficient.
 

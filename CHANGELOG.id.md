@@ -6,10 +6,29 @@ Status: `A` Ditambah · `M` Diubah · `D` Dihapus · `R` Diganti nama
 
 ## Daftar Isi
 
-- [2026-12-08 — Langkah tengah netral pada skala jawaban dan kursor tangga](#2026-12-08-langkah-tengah-netral-pada-skala-jawaban-dan-kursor-tangga)
+- [2026-12-12: Membandingkan PPOM dengan kategori tengah](#2026-12-12-membandingkan-ppom-dengan-kategori-tengah)
+- [`dcdffba` · 2026-12-08 — Langkah tengah netral pada skala jawaban dan kursor tangga](#dcdffba-2026-12-08-langkah-tengah-netral-pada-skala-jawaban-dan-kursor-tangga)
 - [`870a17e` · 2026-12-07 — Analisis awal dan dasbor interaktif](#870a17e-2026-12-07-analisis-awal-dan-dasbor-interaktif)
 
-## 2026-12-08: Langkah tengah netral pada skala jawaban dan kursor tangga
+## 2026-12-12: Membandingkan PPOM dengan kategori tengah
+
+Seluruh metrik mengacu pada sampel estimasi yang sama tanpa bobot. Kategori tengah selalu memenuhi toleransi satu tingkat.
+
+### Ringkasan perubahan
+
+- **Metode (`dashboard/index.html`)** Menampilkan akurasi tepat, jarak ordinal dan toleransi untuk kedua aturan.
+- **Interpretasi (`analysis/AnalisisFinancialResilience.Rmd`)** Menamai rasio odds yang dicakup tiap batas interval dan menjelaskan pembalikan batas.
+
+### Berkas berubah (6)
+
+- `M` `CHANGELOG.id.md` — Mencatat revisi ini dan menautkan commit sebelumnya.
+- `M` `CHANGELOG.md` — Mencatat revisi ini dan menautkan commit sebelumnya.
+- `M` `README.id.md` — Menampilkan akurasi tepat, jarak ordinal dan toleransi untuk kedua aturan. Menamai rasio odds yang dicakup tiap batas interval dan menjelaskan pembalikan batas.
+- `M` `README.md` — Menampilkan akurasi tepat, jarak ordinal dan toleransi untuk kedua aturan. Menamai rasio odds yang dicakup tiap batas interval dan menjelaskan pembalikan batas.
+- `M` `analysis/AnalisisFinancialResilience.Rmd` — Menamai rasio odds yang dicakup tiap batas interval dan menjelaskan pembalikan batas. Menampilkan akurasi tepat, jarak ordinal dan toleransi untuk kedua aturan.
+- `M` `dashboard/index.html` — Menampilkan akurasi tepat, jarak ordinal dan toleransi untuk kedua aturan.
+
+## `dcdffba` (2026-12-08): Langkah tengah netral pada skala jawaban dan kursor tangga
 
 Menjadikan kategori jawaban tengah netral sungguhan agar skala bata, abu, pinus tidak lagi melewati cokelat keruh, dan menambahkan kursor tangga.
 

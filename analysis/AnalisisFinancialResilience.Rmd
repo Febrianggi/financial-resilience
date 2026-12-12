@@ -1417,10 +1417,10 @@ or_table <- coef_final |>
       pretty_num(OR_akhir, 3),
       "-"
     ),
-    `CL-lower` = pretty_num(exp(Estimate_model - 1.96 * `Std. Error`), 3),
-    `CL-upper` = pretty_num(exp(Estimate_model + 1.96 * `Std. Error`), 3)
+    `Batas bawah OR asli` = pretty_num(exp(Estimate_model - 1.96 * `Std. Error`), 3),
+    `Batas atas OR asli` = pretty_num(exp(Estimate_model + 1.96 * `Std. Error`), 3)
   ) |>
-  dplyr::select(Parameter, Estimate, `OR asli`, `OR akhir (non-prop.)`, `CL-lower`, `CL-upper`)
+  dplyr::select(Parameter, Estimate, `OR asli`, `OR akhir (non-prop.)`, `Batas bawah OR asli`, `Batas atas OR asli`)
 
 table_clean(or_table, "Tabel 14. Odds ratio Partial Proportional Odds Model", full_width = TRUE)
 ```
@@ -1440,7 +1440,7 @@ table_clean(reference_table, "Tabel 15. Kategori referensi dalam model", full_wi
 ```
 
 <div class="interpret-box">
-Tabel mempertahankan **Estimate**, **OR asli**, dan **CL-lower/CL-upper** sesuai output sebenarnya `ordinal::clm`. Kolom **OR akhir (non-prop.)** hanya ditampilkan pada baris efek non-proporsional untuk membantu interpretasi arah financial resilience yang lebih tinggi. Nilai tersebut dihitung sebagai `exp(-Estimate)` atau kebalikan dari OR asli, karena parameter non-proporsional pada komponen `nominal` berada pada sisi threshold. Confidence interval yang ditampilkan tetap milik OR asli, sehingga tidak dicampur dengan confidence interval OR akhir. Untuk efek proporsional, interpretasi tetap menggunakan OR asli.
+Interval 95% mengacu pada OR asli. Untuk OR akhir yang dibalik, batasnya adalah [1/U, 1/L] dengan L dan U batas asli. Tabel mempertahankan **Estimate**, **OR asli**, dan **Batas bawah OR asli/Batas atas OR asli** sesuai output sebenarnya `ordinal::clm`. Kolom **OR akhir (non-prop.)** hanya ditampilkan pada baris efek non-proporsional untuk membantu interpretasi arah financial resilience yang lebih tinggi. Nilai tersebut dihitung sebagai `exp(-Estimate)` atau kebalikan dari OR asli, karena parameter non-proporsional pada komponen `nominal` berada pada sisi threshold. Confidence interval yang ditampilkan tetap milik OR asli, sehingga tidak dicampur dengan confidence interval OR akhir. Untuk efek proporsional, interpretasi tetap menggunakan OR asli.
 </div>
 
 Secara substantif, beberapa pola utama dapat ditarik dari tabel OR. Variabel negara menunjukkan bahwa terdapat perbedaan financial resilience antarnegara setelah variabel individu dikontrol. Usia memiliki asosiasi positif, sehingga semakin tinggi usia responden, semakin besar odds untuk berada pada kategori financial resilience yang lebih baik. Kuintil pendapatan memperlihatkan pola meningkat secara konsisten; kelompok pendapatan yang lebih tinggi memiliki odds lebih besar dibandingkan kelompok termiskin. Responden yang berada di luar angkatan kerja cenderung memiliki odds financial resilience lebih rendah, sedangkan responden yang memiliki tabungan cenderung memiliki odds lebih tinggi.
@@ -1504,19 +1504,26 @@ class_metrics <- ordinal_classification_metrics(
   predicted = pred_class
 )
 
-class_metrics_show <- class_metrics |>
+baseline_metrics <- ordinal_classification_metrics(
+  actual = df_model$financial_resilience,
+  predicted = factor(rep(y_levels[2], nrow(df_model)), levels = y_levels, ordered = TRUE)
+)
+class_metrics_show <- dplyr::bind_rows(
+  PPOM = class_metrics, Tengah = baseline_metrics, .id = "Metode"
+) |>
   dplyr::mutate(
     `Akurasi tepat` = pretty_percent(`Akurasi tepat`, accuracy = 0.01),
     `Akurasi toleransi satu tingkat` = pretty_percent(`Akurasi toleransi satu tingkat`, accuracy = 0.01),
     `Rata-rata jarak ordinal` = pretty_num(`Rata-rata jarak ordinal`, 3)
   ) |>
-  tidyr::pivot_longer(cols = dplyr::everything(), names_to = "Metrik", values_to = "Nilai")
+  tidyr::pivot_longer(cols = -Metode, names_to = "Metrik", values_to = "Nilai") |>
+  tidyr::pivot_wider(names_from = Metode, values_from = Nilai)
 
-table_clean(class_metrics_show, "Tabel 16. Evaluasi klasifikasi ordinal")
+table_clean(class_metrics_show, "Tabel 16. Klasifikasi in-sample tanpa bobot pada sampel estimasi yang sama")
 ```
 
 <div class="analysis-box">
-Hasil evaluasi klasifikasi menunjukkan kemampuan prediksi tepat berada pada tingkat sedang. Namun, akurasi toleransi satu tingkat biasanya jauh lebih tinggi, yang berarti sebagian besar kesalahan prediksi hanya berbeda maksimal satu kategori ordinal dari kategori aktual. Oleh karena itu, model PPOM lebih tepat diposisikan sebagai model inferensial atau konfirmatori untuk menjelaskan asosiasi antarvariabel, bukan sebagai alat prediksi individual yang presisi.
+Perbandingan in-sample tanpa bobot menggunakan 5.359 baris estimasi yang sama. PPOM mencapai akurasi tepat 52,45%, rata-rata jarak absolut ordinal (MAD) 0,525 dan toleransi satu tingkat 95,04%. Jika selalu memilih kategori tengah, hasilnya 39,15%, 0,609 dan 100%. Dengan tiga kategori, pembanding ini otomatis memenuhi toleransi satu tingkat. Kemampuan pada data baru belum diuji.
 </div>
 
 ```{r}
@@ -1527,7 +1534,7 @@ conf_mat <- caret::confusionMatrix(
 
 conf_tbl <- as.data.frame(conf_mat$table)
 
-table_clean(conf_tbl, "Tabel 17. Confusion matrix aktual dan prediksi")
+table_clean(conf_tbl, "Tabel 17. Confusion matrix in-sample tanpa bobot")
 ```
 
 ```{r, fig.width=9, fig.height=6}
@@ -1566,7 +1573,7 @@ Keempat, status pekerjaan juga berhubungan dengan financial resilience. Responde
 
 Keenam, pendidikan, wilayah tempat tinggal, dan akses internet muncul sebagai efek non-proporsional dalam model akhir. Artinya, pengaruh variabel-variabel tersebut tidak sama pada setiap batas kategori financial resilience. Untuk pendidikan, hasil ini menunjukkan bahwa perbedaan pendidikan tidak hanya memengaruhi financial resilience secara umum, tetapi efeknya dapat berbeda ketika membedakan kelompok yang sangat sulit memperoleh dana darurat dari kelompok lainnya dibandingkan ketika membedakan kelompok yang sudah lebih resilient. Demikian pula, akses internet dan wilayah tempat tinggal menunjukkan pola pengaruh yang tidak sepenuhnya konstan antarlevel respons. Hal ini mengindikasikan bahwa hubungan antara karakteristik sosial-digital dan financial resilience bersifat lebih kompleks daripada yang diasumsikan oleh model PO.
 
-Dari sisi evaluasi model, hasil klasifikasi menunjukkan bahwa akurasi tepat model berada pada tingkat sedang. Namun, akurasi toleransi satu tingkat tinggi menunjukkan sebagian besar kesalahan prediksi masih berada dekat dengan kategori aktual. Dengan demikian, model ini lebih tepat digunakan sebagai model inferensial dan konfirmatori, bukan sebagai alat prediksi kategori individu yang presisi.
+Kesimpulan klasifikasi hanya berlaku untuk sampel estimasi tanpa bobot. Gunakan akurasi tepat dan jarak ordinal untuk membandingkan model dengan strategi kategori tengah.
 
 <div class="limit-box">
 Keterbatasan utama penelitian ini adalah data yang digunakan bersifat observasional, sehingga hasil analisis tidak dapat langsung diinterpretasikan sebagai hubungan kausal. Selain itu, meskipun PPOM lebih fleksibel daripada PO, interpretasi efek non-proporsional perlu dilakukan dengan hati-hati karena koefisiennya berbeda pada setiap threshold respons.

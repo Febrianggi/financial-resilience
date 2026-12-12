@@ -6,10 +6,29 @@ Status: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-08 — Neutral middle step on the response scale and ladder cursor](#2026-12-08-neutral-middle-step-on-the-response-scale-and-ladder-cursor)
+- [2026-12-12: Compare in-sample PPOM with the middle category](#2026-12-12-compare-in-sample-ppom-with-the-middle-category)
+- [`dcdffba` · 2026-12-08 — Neutral middle step on the response scale and ladder cursor](#dcdffba-2026-12-08-neutral-middle-step-on-the-response-scale-and-ladder-cursor)
 - [`870a17e` · 2026-12-07 — Initial analysis and interactive dashboard](#870a17e-2026-12-07-initial-analysis-and-interactive-dashboard)
 
-## 2026-12-08: Neutral middle step on the response scale and ladder cursor
+## 2026-12-12: Compare in-sample PPOM with the middle category
+
+All metrics refer to the same unweighted estimation sample. Always choosing the middle category guarantees a hit within one level.
+
+### What changed
+
+- **Method (`dashboard/index.html`)** Show exact accuracy, mean ordinal distance and tolerance for both rules.
+- **Interpretation (`analysis/AnalisisFinancialResilience.Rmd`)** Name the odds ratio covered by each confidence limit and explain reciprocal bounds.
+
+### Changed files (6)
+
+- `M` `CHANGELOG.id.md` — Record this revision and link the preceding commit.
+- `M` `CHANGELOG.md` — Record this revision and link the preceding commit.
+- `M` `README.id.md` — Show exact accuracy, mean ordinal distance and tolerance for both rules. Name the odds ratio covered by each confidence limit and explain reciprocal bounds.
+- `M` `README.md` — Show exact accuracy, mean ordinal distance and tolerance for both rules. Name the odds ratio covered by each confidence limit and explain reciprocal bounds.
+- `M` `analysis/AnalisisFinancialResilience.Rmd` — Name the odds ratio covered by each confidence limit and explain reciprocal bounds. Show exact accuracy, mean ordinal distance and tolerance for both rules.
+- `M` `dashboard/index.html` — Show exact accuracy, mean ordinal distance and tolerance for both rules.
+
+## `dcdffba` (2026-12-08): Neutral middle step on the response scale and ladder cursor
 
 Made the middle answer category a true neutral so the brick, grey, pine scale no longer passes through a muddy brown, and added a ladder cursor.
 

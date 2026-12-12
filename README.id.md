@@ -18,7 +18,7 @@ Seberapa mudah orang dewasa di Kamboja, Indonesia, Laos, Malaysia, Singapura, da
   - Pendidikan tinggi menaikkan odds di kedua batas (2,42 dan 2,69).
   - Tinggal di perkotaan hanya membantu di batas pertama (1,19, `p` = 0,029); di batas kedua tidak signifikan.
 - **Kenapa PPOM.** Uji Brant menolak asumsi proportional odds (omnibus chi-square **191,46**, df 16, `p` < 0,001). Melepas asumsi itu untuk wilayah, pendidikan, dan akses internet menurunkan AIC dari 10.214,50 (PO) ke **10.192,18** (LR = 30,32, df 4, `p` < 0,001).
-- **Kecocokan dan akurasi.** Uji LR simultan 1.625,52 (df 20, `p` < 0,001); McFadden pseudo R² 0,138, Nagelkerke 0,293. Akurasi klasifikasi tepat 52,45%, tetapi 95,04% prediksi meleset paling jauh satu kategori, sehingga model lebih cocok untuk menjelaskan asosiasi daripada memprediksi individu.
+- **Kecocokan dan akurasi.** Uji LR simultan 1.625,52 (df 20, `p` < 0,001); McFadden pseudo R² 0,138, Nagelkerke 0,293. Perbandingan in-sample tanpa bobot menggunakan 5.359 baris estimasi yang sama. PPOM mencapai akurasi tepat 52,45%, rata-rata jarak absolut ordinal (MAD) 0,525 dan toleransi satu tingkat 95,04%. Jika selalu memilih kategori tengah, hasilnya 39,15%, 0,609 dan 100%. Dengan tiga kategori, pembanding ini otomatis memenuhi toleransi satu tingkat. Kemampuan pada data baru belum diuji.
 
 Semua hasil adalah asosiasi dari data survei observasional, bukan efek kausal.
 
@@ -66,7 +66,7 @@ Pembersihan: 5.424 observasi; jawaban di luar kode 1 sampai 3 (tidak tahu, menol
 3. **Pemeriksaan asumsi:** uji Brant dan uji rasio likelihood per prediktor (model PO dibanding model yang sama dengan prediktor itu non-proporsional).
 4. **Partial proportional odds model:** prediktor non-proporsional `z` punya koefisien sendiri di setiap batas, `logit P(Y <= j | x, z) = alpha_j + z'gamma_j - x'beta`. Sepuluh kandidat dibandingkan dan AIC terkecil dipilih (`PPOM_top3`: wilayah, pendidikan, akses internet).
 5. **Inferensi dan kecocokan:** uji LR simultan terhadap model null, uji Wald, odds ratio dengan interval kepercayaan 95%, pseudo R² McFadden, Cox dan Snell, serta Nagelkerke, dan uji devians G² berkelompok.
-6. **Klasifikasi:** setiap responden diprediksi ke kategori dengan probabilitas terbesar; akurasi tepat, akurasi toleransi satu tingkat, dan rata-rata jarak ordinal.
+6. **Klasifikasi:** setiap responden diprediksi ke kategori dengan probabilitas terbesar; akurasi tepat, akurasi toleransi satu tingkat, dan rata-rata jarak ordinal. Semua metrik tanpa bobot dan in-sample.
 
 Untuk efek non-proporsional, `ordinal::clm` menaruh koefisien di sisi threshold, sehingga dasbor menampilkan OR akhir `exp(-estimate)` agar arahnya sama dengan efek proporsional, bersama interval kepercayaan yang ikut dibalik. Cutpoint model akhir tidak tercetak di laporan; simulator memakai nilai dari `coef(model_final)`, yang direproduksi oleh refit terpisah beserta AIC (10.192,18) dan semua koefisien laporan.
 
