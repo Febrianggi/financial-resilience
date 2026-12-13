@@ -57,10 +57,9 @@ p { margin: 0; }
 a { color: var(--accent); font-weight: 600; }
 button, select, input { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
-code, .mono { font-family: var(--mono); font-size: .86em; }
+code { font-family: var(--mono); font-size: .86em; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 .muted { color: var(--muted); }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Masthead: always dark, same family as the other dashboards */
 .mast { background: #0F1A17; color: #F2F6F4; --mm: #B9C8C2; --c1: #F08A6C; --c2: #5E6663; --c3: #3DBE97; --on1: #13201C; --on2: #FFFFFF; --on3: #0D1613; }
@@ -113,7 +112,7 @@ main { padding: 32px 0 72px; min-height: 60vh; }
 .panel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 22px; }
 .panel-head p { color: var(--muted); max-width: 70ch; margin-top: 8px; }
 .grid { display: grid; gap: 18px; grid-template-columns: repeat(12, minmax(0, 1fr)); }
-.s12 { grid-column: span 12; } .s8 { grid-column: span 8; } .s7 { grid-column: span 7; } .s6 { grid-column: span 6; } .s5 { grid-column: span 5; } .s4 { grid-column: span 4; }
+.s12 { grid-column: span 12; } .s7 { grid-column: span 7; } .s5 { grid-column: span 5; } .s4 { grid-column: span 4; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; box-shadow: var(--shadow); min-width: 0; }
 .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 .card-head > div:first-child { flex: 1 1 300px; }
@@ -188,7 +187,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: .88
 
 @media (max-width: 980px) {
   .hero { grid-template-columns: 1fr; gap: 28px; }
-  .s8, .s7, .s6, .s5, .s4 { grid-column: span 12; }
+  .s7, .s5, .s4 { grid-column: span 12; }
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }

@@ -6,11 +6,32 @@ Status: `A` Ditambah · `M` Diubah · `D` Dihapus · `R` Diganti nama
 
 ## Daftar Isi
 
-- [2026-12-12: Membandingkan PPOM dengan kategori tengah](#2026-12-12-membandingkan-ppom-dengan-kategori-tengah)
+- [2026-12-13: Menghapus paket R dan aturan CSS yang tidak terpakai](#2026-12-13-menghapus-paket-r-dan-aturan-css-yang-tidak-terpakai)
+- [`6202ddd` (2026-12-12): Membandingkan PPOM dengan kategori tengah](#6202ddd-2026-12-12-membandingkan-ppom-dengan-kategori-tengah)
 - [`dcdffba` · 2026-12-08 — Langkah tengah netral pada skala jawaban dan kursor tangga](#dcdffba-2026-12-08-langkah-tengah-netral-pada-skala-jawaban-dan-kursor-tangga)
 - [`870a17e` · 2026-12-07 — Analisis awal dan dasbor interaktif](#870a17e-2026-12-07-analisis-awal-dan-dasbor-interaktif)
 
-## 2026-12-12: Membandingkan PPOM dengan kategori tengah
+## 2026-12-13: Menghapus paket R dan aturan CSS yang tidak terpakai
+
+Audit kode tidak terpakai menemukan paket R yang dimuat analisis tetapi tidak pernah dipanggil tanpa namespace, serta aturan CSS yang tidak dipakai elemen mana pun. Penghapusan ini tidak mengubah estimasi, tabel, maupun grafik.
+
+### Ringkasan perubahan
+
+- **Paket R (`analysis/AnalisisFinancialResilience.Rmd`):** `htmltools` dimuat tetapi tidak dipakai, jadi dihapus. `MASS`, `car`, dan `caret` hanya dipanggil sebagai `MASS::polr`, `car::vif`, dan `caret::confusionMatrix`, sehingga panggilan `library()`-nya juga dihapus; paketnya tetap dibutuhkan.
+- **Gaya laporan (`analysis/AnalisisFinancialResilience.Rmd`):** menghapus `.badge-var`, `.key-grid`, `.key-card` (beserta `.label` dan `.value`), dan `.small-note` yang tidak dipakai laporan.
+- **Gaya dasbor (`dashboard/index.html`):** menghapus kelas `.mono`, `.sr`, `.s6`, dan `.s8` yang tidak dipakai.
+- **README (`README.md`, `README.id.md`):** perintah instalasi tidak lagi mencantumkan `htmltools`.
+
+### Berkas berubah (6)
+
+- `M` `CHANGELOG.id.md` — Mencatat pembersihan ini dan hash commit sebelumnya.
+- `M` `CHANGELOG.md` — Mencatat pembersihan ini dan hash commit sebelumnya (bahasa Inggris).
+- `M` `README.id.md` — Menghapus htmltools dari perintah instalasi.
+- `M` `README.md` — Menghapus htmltools dari perintah instalasi (bahasa Inggris).
+- `M` `analysis/AnalisisFinancialResilience.Rmd` — Menghapus empat panggilan library() dan lima aturan CSS yang tidak dipakai.
+- `M` `dashboard/index.html` — Menghapus aturan .mono, .sr, .s6, dan .s8 yang tidak dipakai.
+
+## `6202ddd` (2026-12-12): Membandingkan PPOM dengan kategori tengah
 
 Seluruh metrik mengacu pada sampel estimasi yang sama tanpa bobot. Kategori tengah selalu memenuhi toleransi satu tingkat.
 

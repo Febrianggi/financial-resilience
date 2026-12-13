@@ -95,7 +95,7 @@ Baris terakhir berbunyi `OK: data and dashboard checks passed`. Jika `analysis/g
 Pasang R (4.3 atau lebih baru) dan paketnya:
 
 ```r
-install.packages(c("tidyverse", "MASS", "ordinal", "car", "caret", "scales", "knitr", "kableExtra", "htmltools", "brant", "rmarkdown"))
+install.packages(c("tidyverse", "MASS", "ordinal", "car", "caret", "scales", "knitr", "kableExtra", "brant", "rmarkdown"))
 ```
 
 Letakkan data bersih di samping berkas R Markdown, lalu knit:

@@ -6,11 +6,32 @@ Status: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-12: Compare in-sample PPOM with the middle category](#2026-12-12-compare-in-sample-ppom-with-the-middle-category)
+- [2026-12-13: Remove unused R packages and CSS rules](#2026-12-13-remove-unused-r-packages-and-css-rules)
+- [`6202ddd` (2026-12-12): Compare in-sample PPOM with the middle category](#6202ddd-2026-12-12-compare-in-sample-ppom-with-the-middle-category)
 - [`dcdffba` · 2026-12-08 — Neutral middle step on the response scale and ladder cursor](#dcdffba-2026-12-08-neutral-middle-step-on-the-response-scale-and-ladder-cursor)
 - [`870a17e` · 2026-12-07 — Initial analysis and interactive dashboard](#870a17e-2026-12-07-initial-analysis-and-interactive-dashboard)
 
-## 2026-12-12: Compare in-sample PPOM with the middle category
+## 2026-12-13: Remove unused R packages and CSS rules
+
+An audit for unused code found R packages that the analysis loads but never calls without a namespace, and CSS rules that no element uses. Removing them changes no estimate, table or chart.
+
+### What changed
+
+- **R packages (`analysis/AnalisisFinancialResilience.Rmd`):** `htmltools` was loaded and never used, so it is gone. `MASS`, `car` and `caret` are only called as `MASS::polr`, `car::vif` and `caret::confusionMatrix`, so their `library()` calls are gone too; the packages are still needed.
+- **Report styles (`analysis/AnalisisFinancialResilience.Rmd`):** removed `.badge-var`, `.key-grid`, `.key-card` (with its `.label` and `.value`) and `.small-note`, which no part of the report uses.
+- **Dashboard styles (`dashboard/index.html`):** removed the unused `.mono`, `.sr`, `.s6` and `.s8` classes.
+- **READMEs (`README.md`, `README.id.md`):** the install command no longer lists `htmltools`.
+
+### Changed files (6)
+
+- `M` `CHANGELOG.id.md` — Recorded this cleanup and the previous commit hash in Indonesian.
+- `M` `CHANGELOG.md` — Recorded this cleanup and the previous commit hash.
+- `M` `README.id.md` — Dropped htmltools from the install command.
+- `M` `README.md` — Dropped htmltools from the install command.
+- `M` `analysis/AnalisisFinancialResilience.Rmd` — Removed four unused library() calls and five unused CSS rules.
+- `M` `dashboard/index.html` — Removed the unused .mono, .sr, .s6 and .s8 rules.
+
+## `6202ddd` (2026-12-12): Compare in-sample PPOM with the middle category
 
 All metrics refer to the same unweighted estimation sample. Always choosing the middle category guarantees a hit within one level.
 

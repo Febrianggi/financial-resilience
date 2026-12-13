@@ -164,15 +164,6 @@ border-left:8px solid var(--navy);
 background:linear-gradient(135deg,#ffffff,#fff7ed);
 border-left:8px solid var(--rose);
 }
-.badge-var{
-display:inline-block;
-padding:5px 10px;
-border-radius:9px;
-background:#eaf2ff;
-color:#1e3a8a;
-font-weight:800;
-font-family:"Fira Code",Consolas,monospace;
-}
 .caption{
 color:var(--muted);
 font-size:.92rem;
@@ -223,36 +214,6 @@ border-radius:999px;
 div[style*="overflow-x"]::-webkit-scrollbar-thumb{
 background:linear-gradient(90deg,var(--navy),var(--violet));
 border-radius:999px;
-}
-.key-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:16px;
-margin:22px 0 28px 0;
-}
-.key-card{
-border-radius:18px;
-padding:18px 20px;
-background:linear-gradient(135deg,#ffffff,#f8fbff);
-border:1px solid rgba(107,114,128,.16);
-box-shadow:0 10px 24px rgba(23,32,51,.06);
-}
-.key-card .label{
-color:var(--muted);
-font-weight:800;
-text-transform:uppercase;
-letter-spacing:.04em;
-font-size:.80rem;
-}
-.key-card .value{
-color:var(--navy);
-font-size:1.45rem;
-font-weight:900;
-margin-top:4px;
-}
-.small-note{
-color:var(--muted);
-font-size:.94rem;
 }
 
 .table-center{
@@ -316,14 +277,10 @@ options(contrasts = c("contr.treatment", "contr.poly"))
 
 suppressPackageStartupMessages({
   library(tidyverse)
-  library(MASS)
   library(ordinal)
-  library(car)
-  library(caret)
   library(scales)
   library(knitr)
   library(kableExtra)
-  library(htmltools)
 })
 
 pal_resp <- c(

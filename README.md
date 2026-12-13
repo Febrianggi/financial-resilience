@@ -95,7 +95,7 @@ The last line reads `OK: data and dashboard checks passed`. When `analysis/globa
 Install R (4.3 or later) and the packages:
 
 ```r
-install.packages(c("tidyverse", "MASS", "ordinal", "car", "caret", "scales", "knitr", "kableExtra", "htmltools", "brant", "rmarkdown"))
+install.packages(c("tidyverse", "MASS", "ordinal", "car", "caret", "scales", "knitr", "kableExtra", "brant", "rmarkdown"))
 ```
 
 Put the cleaned data next to the R Markdown file, then knit:
