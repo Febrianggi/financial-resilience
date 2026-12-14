@@ -6,12 +6,27 @@ Status: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-13: Remove unused R packages and CSS rules](#2026-12-13-remove-unused-r-packages-and-css-rules)
+- [2026-12-14: Add MIT License](#2026-12-14-add-mit-license)
+- [`5b4d1cf` (2026-12-13): Remove unused R packages and CSS rules](#5b4d1cf-2026-12-13-remove-unused-r-packages-and-css-rules)
 - [`6202ddd` (2026-12-12): Compare in-sample PPOM with the middle category](#6202ddd-2026-12-12-compare-in-sample-ppom-with-the-middle-category)
 - [`dcdffba` · 2026-12-08 — Neutral middle step on the response scale and ladder cursor](#dcdffba-2026-12-08-neutral-middle-step-on-the-response-scale-and-ladder-cursor)
 - [`870a17e` · 2026-12-07 — Initial analysis and interactive dashboard](#870a17e-2026-12-07-initial-analysis-and-interactive-dashboard)
 
-## 2026-12-13: Remove unused R packages and CSS rules
+## 2026-12-14: Add MIT License
+
+Added an MIT License for the code, so others may reuse it as long as the copyright notice stays with it. Both READMEs now have a License section, which also says that data, images, and libraries from other sources keep their own terms.
+
+### Changed files (5)
+
+- `A` `LICENSE` — MIT License text with the copyright holders
+- `M` `README.md` — Added the License section and listed `LICENSE` in the repository structure
+- `M` `README.id.md` — Same changes in Indonesian
+- `M` `CHANGELOG.md` — Backfilled the previous commit hash and added this entry
+- `M` `CHANGELOG.id.md` — Same changes in Indonesian
+
+---
+
+## `5b4d1cf` (2026-12-13): Remove unused R packages and CSS rules
 
 An audit for unused code found R packages that the analysis loads but never calls without a namespace, and CSS rules that no element uses. Removing them changes no estimate, table or chart.
 

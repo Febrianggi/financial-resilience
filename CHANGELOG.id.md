@@ -6,12 +6,27 @@ Status: `A` Ditambah · `M` Diubah · `D` Dihapus · `R` Diganti nama
 
 ## Daftar Isi
 
-- [2026-12-13: Menghapus paket R dan aturan CSS yang tidak terpakai](#2026-12-13-menghapus-paket-r-dan-aturan-css-yang-tidak-terpakai)
+- [2026-12-14: Menambahkan Lisensi MIT](#2026-12-14-menambahkan-lisensi-mit)
+- [`5b4d1cf` (2026-12-13): Menghapus paket R dan aturan CSS yang tidak terpakai](#5b4d1cf-2026-12-13-menghapus-paket-r-dan-aturan-css-yang-tidak-terpakai)
 - [`6202ddd` (2026-12-12): Membandingkan PPOM dengan kategori tengah](#6202ddd-2026-12-12-membandingkan-ppom-dengan-kategori-tengah)
 - [`dcdffba` · 2026-12-08 — Langkah tengah netral pada skala jawaban dan kursor tangga](#dcdffba-2026-12-08-langkah-tengah-netral-pada-skala-jawaban-dan-kursor-tangga)
 - [`870a17e` · 2026-12-07 — Analisis awal dan dasbor interaktif](#870a17e-2026-12-07-analisis-awal-dan-dasbor-interaktif)
 
-## 2026-12-13: Menghapus paket R dan aturan CSS yang tidak terpakai
+## 2026-12-14: Menambahkan Lisensi MIT
+
+Menambahkan Lisensi MIT untuk kode, sehingga orang lain boleh memakainya ulang asalkan pemberitahuan hak cipta tetap disertakan. Kedua README kini punya bagian Lisensi, yang juga menyebutkan bahwa data, gambar, dan pustaka dari sumber lain tetap mengikuti ketentuan masing-masing.
+
+### Berkas berubah (5)
+
+- `A` `LICENSE` — Teks Lisensi MIT beserta pemegang hak cipta
+- `M` `README.md` — Menambahkan bagian License dan mencantumkan `LICENSE` di struktur repositori
+- `M` `README.id.md` — Perubahan yang sama dalam bahasa Indonesia
+- `M` `CHANGELOG.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini
+- `M` `CHANGELOG.id.md` — Perubahan yang sama dalam bahasa Indonesia
+
+---
+
+## `5b4d1cf` (2026-12-13): Menghapus paket R dan aturan CSS yang tidak terpakai
 
 Audit kode tidak terpakai menemukan paket R yang dimuat analisis tetapi tidak pernah dipanggil tanpa namespace, serta aturan CSS yang tidak dipakai elemen mana pun. Penghapusan ini tidak mengubah estimasi, tabel, maupun grafik.
 

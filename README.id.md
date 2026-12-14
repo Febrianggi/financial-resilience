@@ -114,6 +114,7 @@ Rscript -e 'rmarkdown::render("analysis/AnalisisFinancialResilience.Rmd")'
 | [`data/results.json`](data/results.json) | Hasil model yang dipakai dasbor |
 | [`tests/check_data.py`](tests/check_data.py) | Pemeriksaan konsistensi hasil dan dasbor |
 | [`CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) | Riwayat perubahan per commit |
+| [`LICENSE`](LICENSE) | Lisensi MIT untuk kode |
 
 ## Keterbatasan
 
@@ -131,3 +132,7 @@ Rscript -e 'rmarkdown::render("analysis/AnalisisFinancialResilience.Rmd")'
 - Peterson, B., & Harrell, F. E. (1990). Partial proportional odds models for ordinal response variables. *Journal of the Royal Statistical Society: Series C, 39*(2), 205–217.
 - Williams, R. (2006). Generalized ordered logit/partial proportional odds models for ordinal dependent variables. *The Stata Journal, 6*(1), 58–82.
 - Wang, H. (2024). Ordinal logistic regression analysis in effective teaching practices. *Journal of Mathematics and Statistics, 20*(1), 13–17.
+
+## Lisensi
+
+Kode di repositori ini dirilis dengan [Lisensi MIT](LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.
