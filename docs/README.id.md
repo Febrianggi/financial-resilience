@@ -1,11 +1,11 @@
 # Ketahanan Finansial di Enam Negara ASEAN: Partial Proportional Odds Model
 
-[English](README.md) · **Bahasa Indonesia**
+[English](../README.md) · **Bahasa Indonesia**
 
 Seberapa mudah orang dewasa di Kamboja, Indonesia, Laos, Malaysia, Singapura, dan Vietnam mengumpulkan dana darurat dalam 30 hari? Repositori ini memodelkan jawabannya (sangat sulit, agak sulit, tidak sulit sama sekali) dengan regresi logistik ordinal pada data mikro Global Findex 2021. Asumsi proportional odds tidak terpenuhi, sehingga model akhirnya adalah Partial Proportional Odds Model (PPOM): pendidikan, wilayah tempat tinggal, dan akses internet berpengaruh berbeda di setiap batas kategori. Isinya analisis R Markdown, hasil model, dan dasbor interaktif dua bahasa.
 
-- **Dasbor interaktif:** https://febrianggi.github.io/financial-resilience/dashboard/ (dari [`dashboard/index.html`](dashboard/index.html))
-- **Analisis:** [`analysis/AnalisisFinancialResilience.Rmd`](analysis/AnalisisFinancialResilience.Rmd)
+- **Dasbor interaktif:** https://febrianggi.github.io/financial-resilience/dashboard/ (dari [`dashboard/index.html`](../dashboard/index.html))
+- **Analisis:** [`analysis/AnalisisFinancialResilience.Rmd`](../analysis/AnalisisFinancialResilience.Rmd)
 
 ## Temuan utama
 
@@ -43,7 +43,7 @@ Sebaran jawaban di tab **Negara** dan **Profil** adalah hitungan sampel tanpa bo
 
 Sumber: World Bank, *Global Financial Inclusion (Global Findex) Database 2021*, World Bank Microdata Library, https://doi.org/10.48529/jq97-aj70. Enam negara ASEAN, penduduk berusia 15 tahun ke atas; survei tahun 2021 (Vietnam tahun 2022).
 
-Data mikro tidak didistribusikan ulang di sini. Untuk menjalankan ulang analisis, daftar di Microdata Library, unduh data Global Findex 2021, lalu simpan berkas enam negara yang sudah dibersihkan sebagai `analysis/global_findex_asean_clean.csv` (dipisah titik koma; kolom `economy`, `economycode`, `year`, `fin24a`, `age`, `educ`, `inc_q`, `emp_in`, `urbanicity_f2f`, `saved`, `internetaccess`, `wgt`). Dasbor hanya memakai hasil model di [`data/results.json`](data/results.json).
+Data mikro tidak didistribusikan ulang di sini. Untuk menjalankan ulang analisis, daftar di Microdata Library, unduh data Global Findex 2021, lalu simpan berkas enam negara yang sudah dibersihkan sebagai `analysis/global_findex_asean_clean.csv` (dipisah titik koma; kolom `economy`, `economycode`, `year`, `fin24a`, `age`, `educ`, `inc_q`, `emp_in`, `urbanicity_f2f`, `saved`, `internetaccess`, `wgt`). Dasbor hanya memakai hasil model di [`data/results.json`](../data/results.json).
 
 | Variabel | Peran | Keterangan | Kategori rujukan |
 |---|---|---|---|
@@ -108,13 +108,13 @@ Rscript -e 'rmarkdown::render("analysis/AnalisisFinancialResilience.Rmd")'
 
 | Path | Isi |
 |---|---|
-| [`dashboard/index.html`](dashboard/index.html) | Dasbor interaktif (tanpa build, tanpa pustaka) |
-| [`index.html`](index.html) | Mengarahkan ke dasbor |
-| [`analysis/AnalisisFinancialResilience.Rmd`](analysis/AnalisisFinancialResilience.Rmd) | Analisis lengkap dalam R Markdown |
-| [`data/results.json`](data/results.json) | Hasil model yang dipakai dasbor |
-| [`tests/check_data.py`](tests/check_data.py) | Pemeriksaan konsistensi hasil dan dasbor |
-| [`CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) | Riwayat perubahan per commit |
-| [`LICENSE`](LICENSE) | Lisensi MIT untuk kode |
+| [`dashboard/index.html`](../dashboard/index.html) | Dasbor interaktif (tanpa build, tanpa pustaka) |
+| [`index.html`](../index.html) | Mengarahkan ke dasbor |
+| [`analysis/AnalisisFinancialResilience.Rmd`](../analysis/AnalisisFinancialResilience.Rmd) | Analisis lengkap dalam R Markdown |
+| [`data/results.json`](../data/results.json) | Hasil model yang dipakai dasbor |
+| [`tests/check_data.py`](../tests/check_data.py) | Pemeriksaan konsistensi hasil dan dasbor |
+| [`docs/CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) | Riwayat perubahan per commit |
+| [`LICENSE`](../LICENSE) | Lisensi MIT untuk kode |
 
 ## Keterbatasan
 
@@ -135,4 +135,4 @@ Rscript -e 'rmarkdown::render("analysis/AnalisisFinancialResilience.Rmd")'
 
 ## Lisensi
 
-Kode di repositori ini dirilis dengan [Lisensi MIT](LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.
+Kode di repositori ini dirilis dengan [Lisensi MIT](../LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.

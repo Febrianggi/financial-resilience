@@ -6,13 +6,30 @@ Status: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-14: Add MIT License](#2026-12-14-add-mit-license)
+- [2026-12-16: Manage files location](#2026-12-16-manage-files-location)
+- [`81d10e9` (2026-12-14): Add MIT License](#81d10e9-2026-12-14-add-mit-license)
 - [`5b4d1cf` (2026-12-13): Remove unused R packages and CSS rules](#5b4d1cf-2026-12-13-remove-unused-r-packages-and-css-rules)
 - [`6202ddd` (2026-12-12): Compare in-sample PPOM with the middle category](#6202ddd-2026-12-12-compare-in-sample-ppom-with-the-middle-category)
 - [`dcdffba` · 2026-12-08 — Neutral middle step on the response scale and ladder cursor](#dcdffba-2026-12-08-neutral-middle-step-on-the-response-scale-and-ladder-cursor)
 - [`870a17e` · 2026-12-07 — Initial analysis and interactive dashboard](#870a17e-2026-12-07-initial-analysis-and-interactive-dashboard)
 
-## 2026-12-14: Add MIT License
+## 2026-12-16: Manage files location
+
+Moved Indonesian README and bilingual changelogs into `docs/`, updated relative documentation links, and pointed `tests/check_data.py` to `docs/README.id.md`.
+
+### Changed files (7)
+
+- `M` `README.md` — Updated relative links and repository structure
+- `R` `CHANGELOG.id.md` -> `docs/CHANGELOG.id.md` — Moved from `CHANGELOG.id.md` to `docs/CHANGELOG.id.md`
+- `M` `docs/CHANGELOG.id.md` — Backfilled previous commit hash and recorded file reorganization
+- `R` `CHANGELOG.md` -> `docs/CHANGELOG.md` — Moved from `CHANGELOG.md` to `docs/CHANGELOG.md`
+- `M` `docs/CHANGELOG.md` — Backfilled previous commit hash and recorded file reorganization
+- `R` `README.id.md` -> `docs/README.id.md` — Moved from `README.id.md` to `docs/README.id.md`
+- `M` `tests/check_data.py` — Adjusted file path resolution for the new locations
+
+---
+
+## `81d10e9` (2026-12-14): Add MIT License
 
 Added an MIT License for the code, so others may reuse it as long as the copyright notice stays with it. Both READMEs now have a License section, which also says that data, images, and libraries from other sources keep their own terms.
 

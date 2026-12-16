@@ -27,7 +27,7 @@ checks = {
     "simulator uses the reported estimates": all(abs(b[k] - v) < 0.0006 for k, v in [("Vietnam", 1.223), ("inc5", 1.126), ("saved", 0.540), ("outlf", -0.392)])
         and abs(n["noint"][0] - 0.618) < 0.0006 and abs(n["educ3"][1] + 0.988) < 0.0006,
     "PPOM_top3 has the smallest AIC": min(d["candidates"], key=lambda c: c[2])[0] == "PPOM_top3",
-    "no em dash in dashboard or READMEs": all("—" not in (root / f).read_text(encoding="utf-8") for f in ["dashboard/index.html", "README.md", "README.id.md"]),
+    "no em dash in dashboard or READMEs": all("—" not in (root / f).read_text(encoding="utf-8") for f in ["dashboard/index.html", "README.md", "docs/README.id.md"]),
 }
 
 # The microdata are not in the repo (World Bank terms). With the cleaned file in analysis/, the model is checked against it.

@@ -6,13 +6,30 @@ Status: `A` Ditambah · `M` Diubah · `D` Dihapus · `R` Diganti nama
 
 ## Daftar Isi
 
-- [2026-12-14: Menambahkan Lisensi MIT](#2026-12-14-menambahkan-lisensi-mit)
+- [2026-12-16: Merapikan lokasi berkas](#2026-12-16-merapikan-lokasi-berkas)
+- [`81d10e9` (2026-12-14): Menambahkan Lisensi MIT](#81d10e9-2026-12-14-menambahkan-lisensi-mit)
 - [`5b4d1cf` (2026-12-13): Menghapus paket R dan aturan CSS yang tidak terpakai](#5b4d1cf-2026-12-13-menghapus-paket-r-dan-aturan-css-yang-tidak-terpakai)
 - [`6202ddd` (2026-12-12): Membandingkan PPOM dengan kategori tengah](#6202ddd-2026-12-12-membandingkan-ppom-dengan-kategori-tengah)
 - [`dcdffba` · 2026-12-08 — Langkah tengah netral pada skala jawaban dan kursor tangga](#dcdffba-2026-12-08-langkah-tengah-netral-pada-skala-jawaban-dan-kursor-tangga)
 - [`870a17e` · 2026-12-07 — Analisis awal dan dasbor interaktif](#870a17e-2026-12-07-analisis-awal-dan-dasbor-interaktif)
 
-## 2026-12-14: Menambahkan Lisensi MIT
+## 2026-12-16: Merapikan lokasi berkas
+
+Memindahkan README bahasa Indonesia dan catatan perubahan dwibahasa ke `docs/`, memperbarui tautan relatif dokumentasi, serta menyesuaikan `tests/check_data.py` ke `docs/README.id.md`.
+
+### Berkas berubah (7)
+
+- `M` `README.md` — Memperbarui tautan relatif dan struktur repositori
+- `R` `CHANGELOG.id.md` -> `docs/CHANGELOG.id.md` — Dipindahkan dari `CHANGELOG.id.md` ke `docs/CHANGELOG.id.md`
+- `M` `docs/CHANGELOG.id.md` — Mengisi hash commit sebelumnya dan mencatat penataan lokasi berkas
+- `R` `CHANGELOG.md` -> `docs/CHANGELOG.md` — Dipindahkan dari `CHANGELOG.md` ke `docs/CHANGELOG.md`
+- `M` `docs/CHANGELOG.md` — Mengisi hash commit sebelumnya dan mencatat penataan lokasi berkas
+- `R` `README.id.md` -> `docs/README.id.md` — Dipindahkan dari `README.id.md` ke `docs/README.id.md`
+- `M` `tests/check_data.py` — Menyesuaikan jalur pembacaan berkas terhadap lokasi baru
+
+---
+
+## `81d10e9` (2026-12-14): Menambahkan Lisensi MIT
 
 Menambahkan Lisensi MIT untuk kode, sehingga orang lain boleh memakainya ulang asalkan pemberitahuan hak cipta tetap disertakan. Kedua README kini punya bagian Lisensi, yang juga menyebutkan bahwa data, gambar, dan pustaka dari sumber lain tetap mengikuti ketentuan masing-masing.
 

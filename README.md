@@ -1,6 +1,6 @@
 # Financial Resilience in Six ASEAN Countries: A Partial Proportional Odds Model
 
-**English** · [Bahasa Indonesia](README.id.md)
+**English** · [Bahasa Indonesia](docs/README.id.md)
 
 How easily can adults in Cambodia, Indonesia, Lao PDR, Malaysia, Singapore, and Vietnam raise emergency funds within 30 days? This repository models the answer (very difficult, somewhat difficult, not difficult at all) with ordinal logistic regression on Global Findex 2021 microdata. The proportional odds assumption fails, so the final model is a Partial Proportional Odds Model (PPOM) in which education, area of residence, and internet access act differently at each category boundary. It holds the R Markdown analysis, the model results, and an interactive bilingual dashboard.
 
@@ -113,7 +113,7 @@ Rscript -e 'rmarkdown::render("analysis/AnalisisFinancialResilience.Rmd")'
 | [`analysis/AnalisisFinancialResilience.Rmd`](analysis/AnalisisFinancialResilience.Rmd) | Full analysis in R Markdown (Indonesian) |
 | [`data/results.json`](data/results.json) | Model results used by the dashboard |
 | [`tests/check_data.py`](tests/check_data.py) | Consistency check for the results and the dashboard |
-| [`CHANGELOG.md`](CHANGELOG.md) ([Bahasa Indonesia](CHANGELOG.id.md)) | Commit-by-commit change history |
+| [`docs/CHANGELOG.md`](docs/CHANGELOG.md) ([Bahasa Indonesia](docs/CHANGELOG.id.md)) | Commit-by-commit change history |
 | [`LICENSE`](LICENSE) | MIT License for the code |
 
 ## Limitations
