@@ -6,7 +6,8 @@ Status: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-18: Avoid duplicate simulator and tooltip updates](#2026-12-18-avoid-duplicate-simulator-and-tooltip-updates)
+- [2026-12-18: Compare emergency fund responses by country](#2026-12-18-compare-emergency-fund-responses-by-country)
+- [`74fbd1c` (2026-12-18): Avoid duplicate simulator and tooltip updates](#74fbd1c-2026-12-18-avoid-duplicate-simulator-and-tooltip-updates)
 - [`209d7bb` (2026-12-16): Manage files location](#209d7bb-2026-12-16-manage-files-location)
 - [`81d10e9` (2026-12-14): Add MIT License](#81d10e9-2026-12-14-add-mit-license)
 - [`5b4d1cf` (2026-12-13): Remove unused R packages and CSS rules](#5b4d1cf-2026-12-13-remove-unused-r-packages-and-css-rules)
@@ -14,7 +15,25 @@ Status: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`dcdffba` · 2026-12-08 — Neutral middle step on the response scale and ladder cursor](#dcdffba-2026-12-08-neutral-middle-step-on-the-response-scale-and-ladder-cursor)
 - [`870a17e` · 2026-12-07 — Initial analysis and interactive dashboard](#870a17e-2026-12-07-initial-analysis-and-interactive-dashboard)
 
-## 2026-12-18: Avoid duplicate simulator and tooltip updates
+## 2026-12-18: Compare emergency fund responses by country
+
+Start with unweighted response shares. The weighted PPOM, simulator and original analysis tabs remain available.
+
+### What changed
+
+- **`index.html`** Serve the interactive landing page with shortcuts to the full dashboard.
+- **`dashboard/index.html`** Match the landing palette, retain the model summary and add a Home link.
+
+### Changed files (6)
+
+- `M` `index.html` — Serve the interactive landing page with shortcuts to the full dashboard.
+- `M` `dashboard/index.html` — Match the landing palette, retain the model summary and add a Home link.
+- `M` `README.md` — Explain the opening controls in English.
+- `M` `docs/README.id.md` — Explain the opening controls in Indonesian.
+- `M` `docs/CHANGELOG.md` — Record this change and link the previous commit.
+- `M` `docs/CHANGELOG.id.md` — Record this change and link the previous commit.
+
+## `74fbd1c` (2026-12-18): Avoid duplicate simulator and tooltip updates
 
 Changing age updates the simulator once per value. The reference chart is reused while its size stays the same.
 

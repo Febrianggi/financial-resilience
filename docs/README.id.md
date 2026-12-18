@@ -4,7 +4,7 @@
 
 Seberapa mudah orang dewasa di Kamboja, Indonesia, Laos, Malaysia, Singapura, dan Vietnam mengumpulkan dana darurat dalam 30 hari? Repositori ini memodelkan jawabannya (sangat sulit, agak sulit, tidak sulit sama sekali) dengan regresi logistik ordinal pada data mikro Global Findex 2021. Asumsi proportional odds tidak terpenuhi, sehingga model akhirnya adalah Partial Proportional Odds Model (PPOM): pendidikan, wilayah tempat tinggal, dan akses internet berpengaruh berbeda di setiap batas kategori. Isinya analisis R Markdown, hasil model, dan dasbor interaktif dua bahasa.
 
-- **Dasbor interaktif:** https://febrianggi.github.io/financial-resilience/dashboard/ (dari [`dashboard/index.html`](../dashboard/index.html))
+- **Dasbor interaktif:** https://febrianggi.github.io/financial-resilience/
 - **Analisis:** [`analysis/AnalisisFinancialResilience.Rmd`](../analysis/AnalisisFinancialResilience.Rmd)
 
 ## Temuan utama
@@ -24,7 +24,11 @@ Semua hasil adalah asosiasi dari data survei observasional, bukan efek kausal.
 
 ## Cara membaca dasbor
 
-Tombol di kanan atas mengganti bahasa (**ID / EN**) dan tema (tombol bulan / matahari). Bagian atas menampilkan **tangga ketahanan finansial**: porsi tiap jawaban beserta dua batas model (**Batas 1** dan **Batas 2**). Sebagian besar kartu punya tombol **Grafik / Tabel**, dan arahkan kursor ke batang, titik, atau sel untuk melihat nilai tepatnya.
+Dari halaman awal, pilih **Buka dashboard** untuk membuka [dasbor lengkap](https://febrianggi.github.io/financial-resilience/dashboard/). Pilih **Beranda** untuk kembali.
+
+Di **Jawaban per negara**, pilih kategori jawaban dan negara. Batang menunjukkan sampel tanpa bobot. Persentase pilihan dibandingkan dengan seluruh responden dari enam negara. Survei Vietnam berlangsung pada 2022 dan lima negara lainnya pada 2021. Buka **Ringkasan**, **Negara**, **Simulator**, atau **Buka dashboard** untuk analisis lengkap. PPOM memakai bobot survei.
+
+Tombol di kanan atas mengganti bahasa (**ID / EN**) dan tema (tombol bulan / matahari). Di dasbor, ringkasan model menampilkan **tangga ketahanan finansial**: porsi tiap jawaban beserta dua batas model (**Batas 1** dan **Batas 2**). Sebagian besar kartu punya tombol **Grafik / Tabel**, dan arahkan kursor ke batang, titik, atau sel untuk melihat nilai tepatnya.
 
 Delapan tab:
 
@@ -80,7 +84,7 @@ Dasbor membaca `data/results.json` dengan `fetch`, jadi jalankan server HTTP dar
 python -m http.server 8000
 ```
 
-Buka http://localhost:8000/dashboard/ (http://localhost:8000 diarahkan ke sana). Hentikan server dengan `Ctrl+C`.
+Buka http://localhost:8000/ untuk halaman awal dan http://localhost:8000/dashboard/ untuk dasbor. Hentikan server dengan `Ctrl+C`.
 
 ### 2. Pemeriksaan
 
@@ -109,7 +113,7 @@ Rscript -e 'rmarkdown::render("analysis/AnalisisFinancialResilience.Rmd")'
 | Path | Isi |
 |---|---|
 | [`dashboard/index.html`](../dashboard/index.html) | Dasbor interaktif (tanpa build, tanpa pustaka) |
-| [`index.html`](../index.html) | Mengarahkan ke dasbor |
+| [`index.html`](../index.html) | Perbandingan negara dan pintasan ke dasbor |
 | [`analysis/AnalisisFinancialResilience.Rmd`](../analysis/AnalisisFinancialResilience.Rmd) | Analisis lengkap dalam R Markdown |
 | [`data/results.json`](../data/results.json) | Hasil model yang dipakai dasbor |
 | [`tests/check_data.py`](../tests/check_data.py) | Pemeriksaan konsistensi hasil dan dasbor |

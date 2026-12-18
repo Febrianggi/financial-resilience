@@ -11,18 +11,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 /*
-  Design read: analytical research dashboard for statistics readers, calm financial-ledger style.
-  Dials: ENERGY 2 / RHYTHM 2 / MOTION 1.
-  Palette: response scale is diverging (brick = very difficult, neutral cool gray = somewhat, pine = not difficult),
-  the middle step is a true neutral (the old warm brown-gray read as a muddy step between brick and pine),
-  because the three answers are ordered from hardship to resilience. Pine doubles as the single UI accent (resilience = goal).
+  Emergency savings: brick, amber and pine follow the landing page response scale.
   Type: Plus Jakarta Sans 800 for headings (Jakarta-made face, strong at large sizes), Inter for body and numbers (tabular figures).
 */
 :root {
   --bg: #F3F5F2; --surface: #FFFFFF; --surface-2: #EAEFEA;
   --text: #13201C; --muted: #4B5A55; --line: #D6DDD8; --line-strong: #8A9A93;
-  --accent: #007E5E; --accent-ink: #FFFFFF; --accent-soft: #DDEFE8;
-  --c1: #B8452B; --c2: #A3A8A5; --c3: #007E5E;
+  --accent: #11765f; --accent-ink: #FFFFFF; --accent-soft: #DDEFE8;
+  --c1: #bd523c; --c2: #edbb62; --c3: #11765f;
   --on1: #FFFFFF; --on2: #13201C; --on3: #FFFFFF;
   --heat-lo: 230,242,236; --heat-hi: 7,84,63;
   --shadow: 0 1px 2px rgba(19,32,28,.06), 0 4px 14px rgba(19,32,28,.06);
@@ -36,8 +32,8 @@
   --bg: #0D1613; --surface: #14201C; --surface-2: #1B2A25;
   --text: #ECF2EF; --muted: #A9B8B2; --line: #26362F; --line-strong: #5F716A;
   --accent: #3DBE97; --accent-ink: #0D1613; --accent-soft: #163A2F;
-  --c1: #F08A6C; --c2: #5E6663; --c3: #3DBE97;
-  --on1: #13201C; --on2: #FFFFFF; --on3: #0D1613;
+  --c1: #F08A6C; --c2: #edbb62; --c3: #3DBE97;
+  --on1: #13201C; --on2: #13201C; --on3: #0D1613;
   --heat-lo: 27,42,37; --heat-hi: 61,190,151;
   --shadow: none;
   color-scheme: dark;
@@ -62,7 +58,7 @@ code { font-family: var(--mono); font-size: .86em; }
 .muted { color: var(--muted); }
 
 /* Masthead: always dark, same family as the other dashboards */
-.mast { background: #0F1A17; color: #F2F6F4; --mm: #B9C8C2; --c1: #F08A6C; --c2: #5E6663; --c3: #3DBE97; --on1: #13201C; --on2: #FFFFFF; --on3: #0D1613; }
+.mast { background: #123d35; color: #F2F6F4; --mm: #B9C8C2; --c1: #F08A6C; --c2: #edbb62; --c3: #3DBE97; --on1: #13201C; --on2: #13201C; --on3: #0D1613; }
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.08); flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 1rem; }
 .brand svg { flex: none; }
@@ -79,7 +75,7 @@ code { font-family: var(--mono); font-size: .86em; }
 .seg input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
 .mast .seg { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.12); }
 .mast .seg button { color: #C9D6D0; }
-.mast .seg button[aria-pressed="true"] { background: #F2F6F4; color: #0F1A17; }
+.mast .seg button[aria-pressed="true"] { background: #F2F6F4; color: #123d35; }
 .icon-btn { width: 44px; height: 44px; border-radius: 11px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); color: #F2F6F4; display: grid; place-items: center; cursor: var(--cur-pointer); }
 .icon-btn:hover { background: rgba(255,255,255,.12); }
 .icon-btn .sun { display: none; }
@@ -87,7 +83,7 @@ code { font-family: var(--mono); font-size: .86em; }
 [data-theme="dark"] .icon-btn .moon { display: none; }
 
 .hero { padding: 44px 0 40px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: end; }
-.hero .kicker { color: #8FD9BE; font-weight: 600; font-size: .95rem; margin-bottom: 14px; }
+.hero .kicker { color: #d7f29b; font-weight: 600; font-size: .95rem; margin-bottom: 14px; }
 .hero h1 { font-size: clamp(1.9rem, 4.2vw, 3.05rem); }
 .hero .lede { color: var(--mm); margin-top: 16px; max-width: 56ch; font-size: 1.04rem; }
 .ladder-card { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: var(--r); padding: 22px 22px 18px; }
@@ -179,7 +175,7 @@ ul.plain { margin: 8px 0 0; padding-left: 18px; } ul.plain li { margin: 6px 0; }
 .empty { padding: 28px; text-align: center; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: var(--r-sm); }
 .skel { height: 14px; border-radius: 6px; background: var(--surface-2); margin: 10px auto; max-width: 420px; }
 
-#tip { position: fixed; z-index: 50; pointer-events: none; background: #0F1A17; color: #F2F6F4; border-radius: 8px; padding: 8px 10px; font-size: .84rem; line-height: 1.4; max-width: 280px; box-shadow: 0 6px 20px rgba(0,0,0,.25); opacity: 0; transition: opacity 90ms; }
+#tip { position: fixed; z-index: 50; pointer-events: none; background: #123d35; color: #F2F6F4; border-radius: 8px; padding: 8px 10px; font-size: .84rem; line-height: 1.4; max-width: 280px; box-shadow: 0 6px 20px rgba(0,0,0,.25); opacity: 0; transition: opacity 90ms; }
 #tip.on { opacity: 1; }
 [data-theme="dark"] #tip { background: #ECF2EF; color: #0D1613; }
 
@@ -202,6 +198,13 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: .88
 @media (prefers-reduced-motion: no-preference) {
   .seg button, .tabs button, .btn, .finding .go { transition: background-color 140ms, color 140ms, border-color 140ms; }
 }
+:root:not([data-theme="dark"]) { --bg:#f5f3ed; }
+
+.hero h1 { font-family:Georgia,serif; font-weight:400; letter-spacing:-.025em; }
+.hero .kicker,.stat .v { color:#d7f29b; }
+
+.home-link { display:inline-flex; align-items:center; min-height:44px; font-size:14px; font-weight:600; color:inherit; text-decoration:none; }
+.home-link:hover { text-decoration:underline; }
 </style>
 </head>
 <body>
@@ -209,7 +212,7 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: .88
   <div class="wrap">
     <div class="topbar">
       <div class="brand">
-        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="19" width="6" height="7" rx="1.5" fill="#F08A6C"/><rect x="13" y="13" width="6" height="13" rx="1.5" fill="#B9B2A4"/><rect x="20" y="6" width="6" height="20" rx="1.5" fill="#3DBE97"/></svg>
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="19" width="6" height="7" rx="1.5" fill="#F08A6C"/><rect x="13" y="13" width="6" height="13" rx="1.5" fill="#edbb62"/><rect x="20" y="6" width="6" height="20" rx="1.5" fill="#3DBE97"/></svg>
         <span data-t="brand">Ketahanan Finansial ASEAN</span>
       </div>
       <div class="controls">
@@ -223,8 +226,13 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: .88
         </button>
       </div>
     </div>
+  </div>
+</div>
+<div class="mast">
+  <div class="wrap">
     <div class="hero">
       <div>
+        <a class="home-link" href="../" style="color:#d7f29b">← Beranda</a>
         <p class="kicker" data-t="kicker">Global Findex 2021 · Kamboja, Indonesia, Laos, Malaysia, Singapura, Vietnam</p>
         <h1 data-t="h1">Seberapa mudah warga ASEAN mengumpulkan dana darurat dalam 30 hari?</h1>
         <p class="lede" data-t="lede">Hasil Partial Proportional Odds Model atas 5.359 responden: siapa yang paling rentan, faktor apa yang menggeser mereka ke kategori lebih tangguh, dan di batas kategori mana pengaruhnya berubah.</p>
@@ -776,6 +784,7 @@ const P = {
 const main = document.getElementById("main");
 function applyStatic() {
   document.documentElement.lang = lang;
+  document.querySelector(".home-link").textContent = lang === "en" ? "← Home" : "← Beranda";
   document.querySelectorAll("[data-t]").forEach(el => { const v = t()[el.dataset.t]; if (typeof v === "string") el.innerHTML = v; });
   document.querySelectorAll("[data-t-aria]").forEach(el => el.setAttribute("aria-label", t()[el.dataset.tAria]));
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
@@ -801,7 +810,11 @@ const showErr = () => { main.innerHTML = `<div class="state" role="alert"><h2>${
 function renderAll() { applyStatic(); if (failed) showErr(); if (!D) return; renderTabs(); renderHero(); render(); }
 
 function setTab(k, focus) {
-  S.tab = k; store.set("fr-tab", k); renderTabs(); render();
+  S.tab = k; store.set("fr-tab", k);
+  const url = new URL(location.href);
+  url.searchParams.set("tab", k);
+  history.replaceState(null, "", url);
+  renderTabs(); render();
   if (focus) document.getElementById("t-" + k).focus();
   const y = main.getBoundingClientRect().top + scrollY - document.querySelector(".tabbar").offsetHeight - 8; if (scrollY > y) scrollTo(0, y);
 }
@@ -881,7 +894,8 @@ let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() 
 
 applyStatic();
 fetch("../data/results.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
-  D = j; const saved = store.get("fr-tab"); if (TABS.includes(saved)) S.tab = saved; renderAll();
+  D = j; const saved = new URLSearchParams(location.search).get("tab") || store.get("fr-tab"); if (TABS.includes(saved)) S.tab = saved; renderAll();
+  if (location.hash === "#analysis") document.querySelector(".tabbar").scrollIntoView();
 }).catch(() => { failed = true; showErr(); });
 </script>
 </body>

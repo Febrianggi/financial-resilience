@@ -6,7 +6,8 @@ Status: `A` Ditambah · `M` Diubah · `D` Dihapus · `R` Diganti nama
 
 ## Daftar Isi
 
-- [2026-12-18: Hindari pembaruan ganda simulator dan tooltip](#2026-12-18-hindari-pembaruan-ganda-simulator-dan-tooltip)
+- [2026-12-18: Bandingkan jawaban dana darurat per negara](#2026-12-18-bandingkan-jawaban-dana-darurat-per-negara)
+- [`74fbd1c` (2026-12-18): Hindari pembaruan ganda simulator dan tooltip](#74fbd1c-2026-12-18-hindari-pembaruan-ganda-simulator-dan-tooltip)
 - [`209d7bb` (2026-12-16): Merapikan lokasi berkas](#209d7bb-2026-12-16-merapikan-lokasi-berkas)
 - [`81d10e9` (2026-12-14): Menambahkan Lisensi MIT](#81d10e9-2026-12-14-menambahkan-lisensi-mit)
 - [`5b4d1cf` (2026-12-13): Menghapus paket R dan aturan CSS yang tidak terpakai](#5b4d1cf-2026-12-13-menghapus-paket-r-dan-aturan-css-yang-tidak-terpakai)
@@ -14,7 +15,25 @@ Status: `A` Ditambah · `M` Diubah · `D` Dihapus · `R` Diganti nama
 - [`dcdffba` · 2026-12-08 — Langkah tengah netral pada skala jawaban dan kursor tangga](#dcdffba-2026-12-08-langkah-tengah-netral-pada-skala-jawaban-dan-kursor-tangga)
 - [`870a17e` · 2026-12-07 — Analisis awal dan dasbor interaktif](#870a17e-2026-12-07-analisis-awal-dan-dasbor-interaktif)
 
-## 2026-12-18: Hindari pembaruan ganda simulator dan tooltip
+## 2026-12-18: Bandingkan jawaban dana darurat per negara
+
+Tampilkan proporsi jawaban tanpa bobot di awal. PPOM berbobot, simulator, dan seluruh tab analisis tetap tersedia.
+
+### Ringkasan perubahan
+
+- **`index.html`** Halaman awal interaktif dengan pintasan ke dasbor lengkap.
+- **`dashboard/index.html`** Gunakan palet halaman awal, pertahankan hasil model, dan tambahkan tautan Beranda.
+
+### Berkas berubah (6)
+
+- `M` `index.html` — Halaman awal interaktif dengan pintasan ke dasbor lengkap.
+- `M` `dashboard/index.html` — Gunakan palet halaman awal, pertahankan hasil model, dan tambahkan tautan Beranda.
+- `M` `README.md` — Jelaskan kontrol awal dalam bahasa Inggris.
+- `M` `docs/README.id.md` — Jelaskan kontrol awal dalam bahasa Indonesia.
+- `M` `docs/CHANGELOG.md` — Catat perubahan ini dan tautkan commit sebelumnya.
+- `M` `docs/CHANGELOG.id.md` — Catat perubahan ini dan tautkan commit sebelumnya.
+
+## `74fbd1c` (2026-12-18): Hindari pembaruan ganda simulator dan tooltip
 
 Perubahan usia memperbarui simulator sekali per nilai. Grafik acuan dipakai kembali selama ukurannya tetap.
 

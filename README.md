@@ -4,7 +4,7 @@
 
 How easily can adults in Cambodia, Indonesia, Lao PDR, Malaysia, Singapore, and Vietnam raise emergency funds within 30 days? This repository models the answer (very difficult, somewhat difficult, not difficult at all) with ordinal logistic regression on Global Findex 2021 microdata. The proportional odds assumption fails, so the final model is a Partial Proportional Odds Model (PPOM) in which education, area of residence, and internet access act differently at each category boundary. It holds the R Markdown analysis, the model results, and an interactive bilingual dashboard.
 
-- **Interactive dashboard:** https://febrianggi.github.io/financial-resilience/dashboard/ (served from [`dashboard/index.html`](dashboard/index.html))
+- **Interactive dashboard:** https://febrianggi.github.io/financial-resilience/
 - **Analysis:** [`analysis/AnalisisFinancialResilience.Rmd`](analysis/AnalisisFinancialResilience.Rmd)
 
 ## Key findings
@@ -24,7 +24,11 @@ All results are associations from observational survey data, not causal effects.
 
 ## How to read the dashboard
 
-The bar at the top right switches language (**ID / EN**) and theme (moon / sun button). The hero shows the **financial resilience ladder**: the share of each answer with the two model boundaries (**Boundary 1** and **Boundary 2**) marked on it. Most cards have a **Chart / Table** switch, and hovering over a bar, point, or cell shows its exact values.
+Select **Open dashboard** on the landing page for the [full dashboard](https://febrianggi.github.io/financial-resilience/dashboard/). Select **Home** to return.
+
+In **Responses by country**, choose a response category and select a country. The bars show the unweighted sample. The selected share is compared with all respondents across the six countries. Vietnam was surveyed in 2022. The other five countries were surveyed in 2021. Use **Overview**, **Countries**, **Simulator** or **Open dashboard** for the full analysis. The PPOM uses survey weights.
+
+The bar at the top right switches language (**ID / EN**) and theme (moon / sun button). On the dashboard, the model summary shows the **financial resilience ladder**: the share of each answer with the two model boundaries (**Boundary 1** and **Boundary 2**) marked on it. Most cards have a **Chart / Table** switch, and hovering over a bar, point, or cell shows its exact values.
 
 The eight tabs:
 
@@ -80,7 +84,7 @@ The dashboard reads `data/results.json` with `fetch`, so serve the repository ro
 python -m http.server 8000
 ```
 
-Open http://localhost:8000/dashboard/ (http://localhost:8000 redirects there). Stop the server with `Ctrl+C`.
+Open http://localhost:8000/ for the landing page and http://localhost:8000/dashboard/ for the dashboard. Stop the server with `Ctrl+C`.
 
 ### 2. Check
 
@@ -109,7 +113,7 @@ Rscript -e 'rmarkdown::render("analysis/AnalisisFinancialResilience.Rmd")'
 | Path | Contents |
 |---|---|
 | [`dashboard/index.html`](dashboard/index.html) | Interactive dashboard (no build step, no libraries) |
-| [`index.html`](index.html) | Redirects to the dashboard |
+| [`index.html`](index.html) | Interactive country comparison and dashboard shortcuts |
 | [`analysis/AnalisisFinancialResilience.Rmd`](analysis/AnalisisFinancialResilience.Rmd) | Full analysis in R Markdown (Indonesian) |
 | [`data/results.json`](data/results.json) | Model results used by the dashboard |
 | [`tests/check_data.py`](tests/check_data.py) | Consistency check for the results and the dashboard |
