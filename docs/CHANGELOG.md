@@ -6,14 +6,29 @@ Status: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-16: Manage files location](#2026-12-16-manage-files-location)
+- [2026-12-18: Avoid duplicate simulator and tooltip updates](#2026-12-18-avoid-duplicate-simulator-and-tooltip-updates)
+- [`209d7bb` (2026-12-16): Manage files location](#209d7bb-2026-12-16-manage-files-location)
 - [`81d10e9` (2026-12-14): Add MIT License](#81d10e9-2026-12-14-add-mit-license)
 - [`5b4d1cf` (2026-12-13): Remove unused R packages and CSS rules](#5b4d1cf-2026-12-13-remove-unused-r-packages-and-css-rules)
 - [`6202ddd` (2026-12-12): Compare in-sample PPOM with the middle category](#6202ddd-2026-12-12-compare-in-sample-ppom-with-the-middle-category)
 - [`dcdffba` · 2026-12-08 — Neutral middle step on the response scale and ladder cursor](#dcdffba-2026-12-08-neutral-middle-step-on-the-response-scale-and-ladder-cursor)
 - [`870a17e` · 2026-12-07 — Initial analysis and interactive dashboard](#870a17e-2026-12-07-initial-analysis-and-interactive-dashboard)
 
-## 2026-12-16: Manage files location
+## 2026-12-18: Avoid duplicate simulator and tooltip updates
+
+Changing age updates the simulator once per value. The reference chart is reused while its size stays the same.
+
+### What changed
+
+- **`dashboard/index.html`** Reuse tooltip contents and move the tooltip once per frame.
+
+### Changed files (3)
+
+- `M` `dashboard/index.html` — Reuse tooltip contents and move the tooltip once per frame.
+- `M` `docs/CHANGELOG.md` — Record the changes and link the previous commit.
+- `M` `docs/CHANGELOG.id.md` — Record the changes and link the previous commit.
+
+## `209d7bb` (2026-12-16): Manage files location
 
 Moved Indonesian README and bilingual changelogs into `docs/`, updated relative documentation links, and pointed `tests/check_data.py` to `docs/README.id.md`.
 

@@ -6,14 +6,29 @@ Status: `A` Ditambah · `M` Diubah · `D` Dihapus · `R` Diganti nama
 
 ## Daftar Isi
 
-- [2026-12-16: Merapikan lokasi berkas](#2026-12-16-merapikan-lokasi-berkas)
+- [2026-12-18: Hindari pembaruan ganda simulator dan tooltip](#2026-12-18-hindari-pembaruan-ganda-simulator-dan-tooltip)
+- [`209d7bb` (2026-12-16): Merapikan lokasi berkas](#209d7bb-2026-12-16-merapikan-lokasi-berkas)
 - [`81d10e9` (2026-12-14): Menambahkan Lisensi MIT](#81d10e9-2026-12-14-menambahkan-lisensi-mit)
 - [`5b4d1cf` (2026-12-13): Menghapus paket R dan aturan CSS yang tidak terpakai](#5b4d1cf-2026-12-13-menghapus-paket-r-dan-aturan-css-yang-tidak-terpakai)
 - [`6202ddd` (2026-12-12): Membandingkan PPOM dengan kategori tengah](#6202ddd-2026-12-12-membandingkan-ppom-dengan-kategori-tengah)
 - [`dcdffba` · 2026-12-08 — Langkah tengah netral pada skala jawaban dan kursor tangga](#dcdffba-2026-12-08-langkah-tengah-netral-pada-skala-jawaban-dan-kursor-tangga)
 - [`870a17e` · 2026-12-07 — Analisis awal dan dasbor interaktif](#870a17e-2026-12-07-analisis-awal-dan-dasbor-interaktif)
 
-## 2026-12-16: Merapikan lokasi berkas
+## 2026-12-18: Hindari pembaruan ganda simulator dan tooltip
+
+Perubahan usia memperbarui simulator sekali per nilai. Grafik acuan dipakai kembali selama ukurannya tetap.
+
+### Ringkasan perubahan
+
+- **`dashboard/index.html`** Gunakan kembali isi tooltip dan perbarui posisinya sekali per bingkai.
+
+### Berkas berubah (3)
+
+- `M` `dashboard/index.html` — Gunakan kembali isi tooltip dan perbarui posisinya sekali per bingkai.
+- `M` `docs/CHANGELOG.md` — Catat perubahan dan tautkan commit sebelumnya.
+- `M` `docs/CHANGELOG.id.md` — Catat perubahan dan tautkan commit sebelumnya.
+
+## `209d7bb` (2026-12-16): Merapikan lokasi berkas
 
 Memindahkan README bahasa Indonesia dan catatan perubahan dwibahasa ke `docs/`, memperbarui tautan relatif dokumentasi, serta menyesuaikan `tests/check_data.py` ke `docs/README.id.md`.
 

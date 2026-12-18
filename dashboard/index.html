@@ -441,6 +441,7 @@ let D = null;
 let lang = store.get("fr-lang") === "en" ? "en" : "id";
 const S = { tab: "overview", sort: "model", prof: "educ", profMode: "pct", test: "lrt", crit: "aic", grp: "all", sig: false, po: false, cm: "n", view: {},
   sim: { cty: "Cambodia", age: 40, educ: 1, inc: 1, out: 0, urb: 0, sav: 0, net: 0 } };
+let referenceProb;
 const REF = { cty: "Cambodia", age: 40, educ: 1, inc: 1, out: 0, urb: 0, sav: 0, net: 0 };
 const t = () => T[lang];
 const cat = s => (CAT[lang] && CAT[lang][s]) || s;
@@ -719,9 +720,13 @@ const P = {
     </div>`;
   },
   simDraw() {
-    const p = simProb(S.sim), r = simProb(REF);
+    const p = simProb(S.sim), r = referenceProb ??= simProb(REF);
     document.getElementById("sim-chart").innerHTML = ladder(p, W("sim-chart"), { big: true });
-    document.getElementById("sim-ref").innerHTML = ladder(r, W("sim-ref"), { h: 30, ticks: false, labels: false });
+    const ref = document.getElementById("sim-ref"), width = W("sim-ref");
+    if (ref.dataset.width !== String(width)) {
+      ref.innerHTML = ladder(r, width, { h: 30, ticks: false, labels: false });
+      ref.dataset.width = String(width);
+    }
     document.getElementById("sim-probs").innerHTML = p.map((v, i) => { const d = (v - r[i]) * 100; return `<div class="prob" style="--k:${COLS[i]}"><div class="v">${pct(v)}</div><div class="l">${t().cat[i]}</div><div class="d">${d >= 0 ? "+" : "−"}${nf(Math.abs(d), 1)} ${t().vsRef}</div></div>`; }).join("");
     const ao = document.getElementById("age-out"); if (ao) ao.textContent = S.sim.age;
   },
@@ -786,6 +791,7 @@ function renderHero() {
   document.getElementById("stats").innerHTML = v.map((x, i) => `<div class="stat"><div class="v">${x}</div><div class="l">${t().st[i]}</div></div>`).join("");
 }
 function render() {
+  hideTooltip();
   main.innerHTML = `<div role="tabpanel" id="panel" aria-labelledby="t-${S.tab}" tabindex="-1">${P[S.tab]()}</div>`;
   draw();
 }
@@ -820,7 +826,10 @@ document.addEventListener("click", e => {
 document.addEventListener("change", e => {
   const el = e.target;
   if (el.dataset.check) { S[el.dataset.check] = el.checked; render(); main.querySelector(`[data-check="${el.dataset.check}"]`).focus(); return; }
-  if (el.form && el.form.id === "sim-form") { S.sim[el.name] = el.name === "cty" ? el.value : +el.value; P.simDraw(); }
+  if (el.form && el.form.id === "sim-form") {
+    const next = el.name === "cty" ? el.value : +el.value;
+    if (next !== S.sim[el.name]) { S.sim[el.name] = next; P.simDraw(); }
+  }
 });
 document.addEventListener("input", e => { const el = e.target; if (el.name === "age" && el.form && el.form.id === "sim-form") { S.sim.age = +el.value; P.simDraw(); } });
 document.getElementById("tabs").addEventListener("keydown", e => {
@@ -832,16 +841,38 @@ document.getElementById("tabs").addEventListener("keydown", e => {
 
 /* tooltip */
 const tip = document.getElementById("tip");
+let tipTarget, tipHTML, tipFrame, tipRect, mouseX, mouseY;
+function hideTooltip() {
+  cancelAnimationFrame(tipFrame);
+  tipFrame = tipTarget = tipHTML = tipRect = null;
+  tip.classList.remove("on");
+}
+function placeTooltip() {
+  tipFrame = null;
+  if (!tipTarget?.isConnected) return hideTooltip();
+  if (!tipRect) tipRect = tip.getBoundingClientRect();
+  const { width, height } = tipRect;
+  const x = mouseX + 14 + width > innerWidth - 8 ? mouseX - width - 14 : mouseX + 14;
+  const y = mouseY + 14 + height > innerHeight - 8 ? mouseY - height - 14 : mouseY + 14;
+  tip.style.left = Math.max(8, x) + "px";
+  tip.style.top = Math.max(8, y) + "px";
+  tip.classList.add("on");
+}
 document.addEventListener("pointermove", e => {
-  const el = e.target.closest && e.target.closest("[data-tip]");
-  if (!el) { tip.classList.remove("on"); return; }
-  tip.innerHTML = el.getAttribute("data-tip"); tip.classList.add("on");
-  const r = tip.getBoundingClientRect(); let x = e.clientX + 14, y = e.clientY + 14;
-  if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14; if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14;
-  tip.style.left = x + "px"; tip.style.top = y + "px";
+  const el = e.target.closest?.("[data-tip]");
+  if (!el) { if (tipTarget) hideTooltip(); return; }
+  if (el !== tipTarget || tipHTML !== el.dataset.tip) {
+    tipTarget = el;
+    tip.innerHTML = tipHTML = el.dataset.tip;
+    tipRect = null;
+  }
+  mouseX = e.clientX; mouseY = e.clientY;
+  if (!tipFrame) tipFrame = requestAnimationFrame(placeTooltip);
 });
-document.addEventListener("pointerleave", () => tip.classList.remove("on"));
-document.addEventListener("keydown", e => { if (e.key === "Escape") tip.classList.remove("on"); });
+new ResizeObserver(() => { tipRect = null; }).observe(tip);
+addEventListener("resize", hideTooltip);
+document.addEventListener("pointerleave", hideTooltip);
+document.addEventListener("keydown", e => { if (e.key === "Escape") hideTooltip(); });
 
 function setTheme(v) { document.documentElement.dataset.theme = v; store.set("fr-theme", v); const b = document.getElementById("theme"); b.setAttribute("aria-pressed", String(v === "dark")); if (D) { draw(); } }
 setTheme(store.get("fr-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
