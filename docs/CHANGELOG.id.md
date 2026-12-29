@@ -6,7 +6,8 @@ Status: `A` Ditambah · `M` Diubah · `D` Dihapus · `R` Diganti nama
 
 ## Daftar Isi
 
-- [2026-12-18: Bandingkan jawaban dana darurat per negara](#2026-12-18-bandingkan-jawaban-dana-darurat-per-negara)
+- [2026-12-29: Satukan gaya yang sama di kedua halaman](#2026-12-29-satukan-gaya-yang-sama-di-kedua-halaman)
+- [`63707b6` (2026-12-18): Bandingkan jawaban dana darurat per negara](#63707b6-2026-12-18-bandingkan-jawaban-dana-darurat-per-negara)
 - [`74fbd1c` (2026-12-18): Hindari pembaruan ganda simulator dan tooltip](#74fbd1c-2026-12-18-hindari-pembaruan-ganda-simulator-dan-tooltip)
 - [`209d7bb` (2026-12-16): Merapikan lokasi berkas](#209d7bb-2026-12-16-merapikan-lokasi-berkas)
 - [`81d10e9` (2026-12-14): Menambahkan Lisensi MIT](#81d10e9-2026-12-14-menambahkan-lisensi-mit)
@@ -15,7 +16,27 @@ Status: `A` Ditambah · `M` Diubah · `D` Dihapus · `R` Diganti nama
 - [`dcdffba` · 2026-12-08 — Langkah tengah netral pada skala jawaban dan kursor tangga](#dcdffba-2026-12-08-langkah-tengah-netral-pada-skala-jawaban-dan-kursor-tangga)
 - [`870a17e` · 2026-12-07 — Analisis awal dan dasbor interaktif](#870a17e-2026-12-07-analisis-awal-dan-dasbor-interaktif)
 
-## 2026-12-18: Bandingkan jawaban dana darurat per negara
+## 2026-12-29: Satukan gaya yang sama di kedua halaman
+
+Halaman depan dan dashboard masing-masing memuat 80 baris awal gaya yang sama, sehingga perubahan bisa tertinggal di salah satunya.
+
+### Ringkasan perubahan
+
+- **Gaya bersama (`dashboard/base.css`):** warna, font, bilah atas, dan ikon tema sekarang ada di satu berkas yang dimuat kedua halaman. Tampilan keduanya tidak berubah.
+
+### Berkas berubah (7)
+
+- `A` `dashboard/base.css` — gaya bersama
+- `M` `index.html` — memuat gaya bersama
+- `M` `dashboard/index.html` — memuat gaya bersama
+- `M` `README.md` — mencantumkan gaya bersama
+- `M` `docs/README.id.md` — mencantumkan gaya bersama
+- `M` `docs/CHANGELOG.id.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/CHANGELOG.md` — entri ini dalam bahasa Inggris, dan hash entri sebelumnya
+
+---
+
+## `63707b6` (2026-12-18): Bandingkan jawaban dana darurat per negara
 
 Tampilkan proporsi jawaban tanpa bobot di awal. PPOM berbobot, simulator, dan seluruh tab analisis tetap tersedia.
 

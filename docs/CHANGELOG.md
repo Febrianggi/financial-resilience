@@ -6,7 +6,8 @@ Status: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-18: Compare emergency fund responses by country](#2026-12-18-compare-emergency-fund-responses-by-country)
+- [2026-12-29: Share the common styles of both pages](#2026-12-29-share-the-common-styles-of-both-pages)
+- [`63707b6` (2026-12-18): Compare emergency fund responses by country](#63707b6-2026-12-18-compare-emergency-fund-responses-by-country)
 - [`74fbd1c` (2026-12-18): Avoid duplicate simulator and tooltip updates](#74fbd1c-2026-12-18-avoid-duplicate-simulator-and-tooltip-updates)
 - [`209d7bb` (2026-12-16): Manage files location](#209d7bb-2026-12-16-manage-files-location)
 - [`81d10e9` (2026-12-14): Add MIT License](#81d10e9-2026-12-14-add-mit-license)
@@ -15,7 +16,27 @@ Status: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`dcdffba` · 2026-12-08 — Neutral middle step on the response scale and ladder cursor](#dcdffba-2026-12-08-neutral-middle-step-on-the-response-scale-and-ladder-cursor)
 - [`870a17e` · 2026-12-07 — Initial analysis and interactive dashboard](#870a17e-2026-12-07-initial-analysis-and-interactive-dashboard)
 
-## 2026-12-18: Compare emergency fund responses by country
+## 2026-12-29: Share the common styles of both pages
+
+The home page and the dashboard each carried the same first 80 lines of styles, so a change could be missed in one of them.
+
+### What changed
+
+- **Shared styles (`dashboard/base.css`):** colours, fonts, top bar and theme icon now live in one file that both pages load. Both pages look the same as before.
+
+### Changed files (7)
+
+- `A` `dashboard/base.css` — the shared styles
+- `M` `index.html` — load the shared styles
+- `M` `dashboard/index.html` — load the shared styles
+- `M` `README.md` — list the shared styles
+- `M` `docs/README.id.md` — list the shared styles
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the hash of the previous one
+- `M` `docs/CHANGELOG.md` — this entry, and the hash of the previous one
+
+---
+
+## `63707b6` (2026-12-18): Compare emergency fund responses by country
 
 Start with unweighted response shares. The weighted PPOM, simulator and original analysis tabs remain available.
 

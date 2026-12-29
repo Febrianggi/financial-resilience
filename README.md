@@ -113,6 +113,7 @@ Rscript -e 'rmarkdown::render("analysis/AnalisisFinancialResilience.Rmd")'
 | Path | Contents |
 |---|---|
 | [`dashboard/index.html`](dashboard/index.html) | Interactive dashboard (no build step, no libraries) |
+| [`dashboard/base.css`](dashboard/base.css) | Styles shared by the landing page and the dashboard |
 | [`index.html`](index.html) | Interactive country comparison and dashboard shortcuts |
 | [`analysis/AnalisisFinancialResilience.Rmd`](analysis/AnalisisFinancialResilience.Rmd) | Full analysis in R Markdown (Indonesian) |
 | [`data/results.json`](data/results.json) | Model results used by the dashboard |

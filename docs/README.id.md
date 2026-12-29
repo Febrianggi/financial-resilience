@@ -113,6 +113,7 @@ Rscript -e 'rmarkdown::render("analysis/AnalisisFinancialResilience.Rmd")'
 | Path | Isi |
 |---|---|
 | [`dashboard/index.html`](../dashboard/index.html) | Dasbor interaktif (tanpa build, tanpa pustaka) |
+| [`dashboard/base.css`](../dashboard/base.css) | Gaya bersama halaman awal dan dasbor |
 | [`index.html`](../index.html) | Perbandingan negara dan pintasan ke dasbor |
 | [`analysis/AnalisisFinancialResilience.Rmd`](../analysis/AnalisisFinancialResilience.Rmd) | Analisis lengkap dalam R Markdown |
 | [`data/results.json`](../data/results.json) | Hasil model yang dipakai dasbor |
