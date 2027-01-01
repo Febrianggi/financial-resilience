@@ -118,6 +118,7 @@ Rscript -e 'rmarkdown::render("analysis/AnalisisFinancialResilience.Rmd")'
 | [`analysis/AnalisisFinancialResilience.Rmd`](analysis/AnalisisFinancialResilience.Rmd) | Full analysis in R Markdown (Indonesian) |
 | [`data/results.json`](data/results.json) | Model results used by the dashboard |
 | [`tests/check_data.py`](tests/check_data.py) | Consistency check for the results and the dashboard |
+| [`tests/check_site.py`](tests/check_site.py) | Opens every page and tab in Chrome; runs before each deploy |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) ([Bahasa Indonesia](docs/CHANGELOG.id.md)) | Commit-by-commit change history |
 | [`LICENSE`](LICENSE) | MIT License for the code |
 

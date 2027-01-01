@@ -118,6 +118,7 @@ Rscript -e 'rmarkdown::render("analysis/AnalisisFinancialResilience.Rmd")'
 | [`analysis/AnalisisFinancialResilience.Rmd`](../analysis/AnalisisFinancialResilience.Rmd) | Analisis lengkap dalam R Markdown |
 | [`data/results.json`](../data/results.json) | Hasil model yang dipakai dasbor |
 | [`tests/check_data.py`](../tests/check_data.py) | Pemeriksaan konsistensi hasil dan dasbor |
+| [`tests/check_site.py`](../tests/check_site.py) | Membuka tiap halaman dan tab di Chrome; berjalan sebelum tiap deploy |
 | [`docs/CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) | Riwayat perubahan per commit |
 | [`LICENSE`](../LICENSE) | Lisensi MIT untuk kode |
 

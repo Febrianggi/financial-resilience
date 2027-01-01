@@ -6,7 +6,8 @@ Status: `A` Ditambah · `M` Diubah · `D` Dihapus · `R` Diganti nama
 
 ## Daftar Isi
 
-- [2026-12-29: Satukan gaya yang sama di kedua halaman](#2026-12-29-satukan-gaya-yang-sama-di-kedua-halaman)
+- [2027-01-01: Periksa situs sebelum diterbitkan](#2027-01-01-periksa-situs-sebelum-diterbitkan)
+- [`22d7e3b` (2026-12-29): Satukan gaya yang sama di kedua halaman](#22d7e3b-2026-12-29-satukan-gaya-yang-sama-di-kedua-halaman)
 - [`63707b6` (2026-12-18): Bandingkan jawaban dana darurat per negara](#63707b6-2026-12-18-bandingkan-jawaban-dana-darurat-per-negara)
 - [`74fbd1c` (2026-12-18): Hindari pembaruan ganda simulator dan tooltip](#74fbd1c-2026-12-18-hindari-pembaruan-ganda-simulator-dan-tooltip)
 - [`209d7bb` (2026-12-16): Merapikan lokasi berkas](#209d7bb-2026-12-16-merapikan-lokasi-berkas)
@@ -16,7 +17,27 @@ Status: `A` Ditambah · `M` Diubah · `D` Dihapus · `R` Diganti nama
 - [`dcdffba` · 2026-12-08 — Langkah tengah netral pada skala jawaban dan kursor tangga](#dcdffba-2026-12-08-langkah-tengah-netral-pada-skala-jawaban-dan-kursor-tangga)
 - [`870a17e` · 2026-12-07 — Analisis awal dan dasbor interaktif](#870a17e-2026-12-07-analisis-awal-dan-dasbor-interaktif)
 
-## 2026-12-29: Satukan gaya yang sama di kedua halaman
+## 2027-01-01: Periksa situs sebelum diterbitkan
+
+GitHub kini membuka situs sebelum menerbitkannya. Bila ada yang rusak, langkah penerbitan tidak berjalan dan situs yang tayang tetap seperti semula.
+
+### Ringkasan perubahan
+
+- **Pemeriksaan situs (`tests/check_site.py`):** membuka halaman pada lebar desktop dan ponsel lalu mengeklik setiap tab. Pemeriksaan berhenti bila ada galat skrip, berkas hilang, tautan mati di dalam situs, halaman kosong, atau halaman yang bergeser ke samping.
+- **Alur kerja (`.github/workflows/pages.yml`):** penerbitan menunggu pemeriksaan. Pull request diperiksa dan tidak diterbitkan.
+
+### Berkas berubah (6)
+
+- `A` `.github/workflows/pages.yml` — menjalankan pemeriksaan, lalu menerbitkan situs
+- `M` `README.md` — mencantumkan pemeriksaan situs
+- `M` `docs/CHANGELOG.id.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/README.id.md` — mencantumkan pemeriksaan situs
+- `A` `tests/check_site.py` — membuka halaman dan tab di Chrome lalu melaporkan yang rusak
+
+---
+
+## `22d7e3b` (2026-12-29): Satukan gaya yang sama di kedua halaman
 
 Halaman depan dan dashboard masing-masing memuat 80 baris awal gaya yang sama, sehingga perubahan bisa tertinggal di salah satunya.
 
