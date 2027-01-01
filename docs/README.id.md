@@ -24,24 +24,16 @@ Semua hasil adalah asosiasi dari data survei observasional, bukan efek kausal.
 
 ## Cara membaca dasbor
 
-Dari halaman awal, pilih **Buka dashboard** untuk membuka [dasbor lengkap](https://febrianggi.github.io/financial-resilience/dashboard/). Pilih **Beranda** untuk kembali.
+Halaman awal menggambar 5.359 jawaban sebagai 100 orang yang dipisahkan dua gerbang. **Gerbang 1** memisahkan "sangat sulit" dari jawaban lain, dan **Gerbang 2** memisahkan "tidak sulit" dari sisanya. Keduanya adalah dua batas kategori dalam model. Tabel di bawah gambar menunjukkan seberapa kuat akses internet, pendidikan, dan wilayah tempat tinggal berhubungan dengan lolos dari tiap gerbang. Angka di bawah 1× berarti gerbang itu lebih sulit dilewati dibanding kelompok rujukan. **Di negara mana gerbang pertama paling berat?** membandingkan negara: pilih jawaban dan negaranya.
 
-Di **Jawaban per negara**, pilih kategori jawaban dan negara. Batang menunjukkan sampel tanpa bobot. Persentase pilihan dibandingkan dengan seluruh responden dari enam negara. Survei Vietnam berlangsung pada 2022 dan lima negara lainnya pada 2021. Buka **Ringkasan**, **Negara**, **Simulator**, atau **Buka dashboard** untuk analisis lengkap. PPOM memakai bobot survei.
+Menu di sisi kiri membuka [dasbor](https://febrianggi.github.io/financial-resilience/dashboard/). **ID / EN** dan tombol bulan atau matahari mengganti bahasa dan tema. Sebagian besar kartu punya tombol **Grafik / Tabel**, dan arahkan kursor ke batang, titik, atau sel untuk melihat nilai tepatnya. Dasbor punya empat bagian:
 
-Tombol di kanan atas mengganti bahasa (**ID / EN**) dan tema (tombol bulan / matahari). Di dasbor, ringkasan model menampilkan **tangga ketahanan finansial**: porsi tiap jawaban beserta dua batas model (**Batas 1** dan **Batas 2**). Sebagian besar kartu punya tombol **Grafik / Tabel**, dan arahkan kursor ke batang, titik, atau sel untuk melihat nilai tepatnya.
+1. **Dua gerbang:** gambar dan tabel dari halaman awal, lalu **Semua pengaruh dalam model**, yaitu forest plot semua parameter dalam skala log. Saring dengan **Kelompok**, centang **Hanya yang signifikan**, atau centang **Bandingkan dengan model PO** untuk menampilkan odds ratio model PO awal.
+2. **Negara:** jawaban di tiap negara dengan **Urutkan** (**Abjad**, **Paling sulit**, **Paling tangguh**), dan odds ratio negara dari model akhir.
+3. **Coba profil:** pilih negara, usia, pendidikan, kuintil pendapatan, status kerja, wilayah, menabung, dan akses internet untuk melihat peluang tiap jawaban, berdampingan dengan profil rujukan yang tetap. **Contoh profil rentan**, **Contoh profil tangguh**, dan **Kembali ke profil rujukan** mengisi formulir sekali klik. **Jawaban menurut kelompok** di bawahnya menampilkan sampel menurut ciri, dalam **Persen** atau **Jumlah**.
+4. **Model dan data:** uji proportional odds (**LRT per prediktor** atau **Brant**), pemeriksaan multikolinearitas (adjusted GVIF), kandidat model yang diurutkan menurut **AIC** atau **BIC**, kecocokan model dan confusion matrix, pembersihan data, variabel, persamaan, batas penafsiran, dan referensi.
 
-Delapan tab:
-
-1. **Ringkasan:** temuan utama dengan odds ratio penting, komposisi jawaban per negara, dan alasan model akhir berupa PPOM. Setiap temuan punya tombol untuk membuka tab rinciannya.
-2. **Negara:** komposisi jawaban per negara dengan **Urutkan** (**Abjad**, **Paling sulit**, **Paling tangguh**), dan odds ratio negara dari model akhir.
-3. **Profil:** pilih **Karakteristik** (pendidikan, pendapatan, usia, status kerja, wilayah, menabung, akses internet) dan ganti antara **Persen** dan **Jumlah**. Baris di bawah grafik memberi odds ratio yang sesuai dari model.
-4. **Pemilihan model:** uji proportional odds (**LRT per prediktor** atau **Brant**), pemeriksaan multikolinearitas (adjusted GVIF), dan kandidat model yang diurutkan menurut **AIC** atau **BIC**.
-5. **Odds ratio:** forest plot semua parameter dalam skala log. Saring dengan **Kelompok**, centang **Hanya yang signifikan**, atau centang **Bandingkan dengan model PO** untuk menampilkan odds ratio model PO awal. Tampilan tabel memuat estimate, OR asli, OR akhir, interval kepercayaan, dan `p`-value.
-6. **Simulator:** pilih negara, usia, pendidikan, kuintil pendapatan, status kerja, wilayah, menabung, dan akses internet untuk melihat probabilitas tiap jawaban, berdampingan dengan profil rujukan yang tetap. **Contoh profil rentan**, **Contoh profil tangguh**, dan **Kembali ke profil rujukan** mengisi formulir sekali klik.
-7. **Akurasi model:** uji LR simultan, devians G², pseudo R², confusion matrix (**Jumlah** atau **% per baris aktual**), dan metrik klasifikasi.
-8. **Data & metode:** pembersihan data, variabel dan kategori rujukan, persamaan model, keterbatasan, dan referensi.
-
-Sebaran jawaban di tab **Negara** dan **Profil** adalah hitungan sampel tanpa bobot; model memakai bobot survei `wgt`.
+Porsi jawaban di **Negara** dan **Jawaban menurut kelompok** adalah hitungan sampel tanpa bobot. Model memakai bobot survei `wgt`.
 
 ## Data
 
@@ -114,7 +106,8 @@ Rscript -e 'rmarkdown::render("analysis/AnalisisFinancialResilience.Rmd")'
 |---|---|
 | [`dashboard/index.html`](../dashboard/index.html) | Dasbor interaktif (tanpa build, tanpa pustaka) |
 | [`dashboard/base.css`](../dashboard/base.css) | Gaya bersama halaman awal dan dasbor |
-| [`index.html`](../index.html) | Perbandingan negara dan pintasan ke dasbor |
+| [`dashboard/gates.js`](../dashboard/gates.js) | Gambar dan tabel dua gerbang, dipakai kedua halaman |
+| [`index.html`](../index.html) | Halaman awal: dua gerbang dan perbandingan negara |
 | [`analysis/AnalisisFinancialResilience.Rmd`](../analysis/AnalisisFinancialResilience.Rmd) | Analisis lengkap dalam R Markdown |
 | [`data/results.json`](../data/results.json) | Hasil model yang dipakai dasbor |
 | [`tests/check_data.py`](../tests/check_data.py) | Pemeriksaan konsistensi hasil dan dasbor |

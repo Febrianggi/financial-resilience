@@ -6,7 +6,8 @@ Status: `A` Ditambah · `M` Diubah · `D` Dihapus · `R` Diganti nama
 
 ## Daftar Isi
 
-- [2027-01-01: Periksa situs sebelum diterbitkan](#2027-01-01-periksa-situs-sebelum-diterbitkan)
+- [2027-01-01: Tampilkan jawaban sebagai dua gerbang dan beri situs tampilannya sendiri](#2027-01-01-tampilkan-jawaban-sebagai-dua-gerbang-dan-beri-situs-tampilannya-sendiri)
+- [`4934cf8` (2027-01-01): Periksa situs sebelum diterbitkan](#4934cf8-2027-01-01-periksa-situs-sebelum-diterbitkan)
 - [`22d7e3b` (2026-12-29): Satukan gaya yang sama di kedua halaman](#22d7e3b-2026-12-29-satukan-gaya-yang-sama-di-kedua-halaman)
 - [`63707b6` (2026-12-18): Bandingkan jawaban dana darurat per negara](#63707b6-2026-12-18-bandingkan-jawaban-dana-darurat-per-negara)
 - [`74fbd1c` (2026-12-18): Hindari pembaruan ganda simulator dan tooltip](#74fbd1c-2026-12-18-hindari-pembaruan-ganda-simulator-dan-tooltip)
@@ -17,7 +18,31 @@ Status: `A` Ditambah · `M` Diubah · `D` Dihapus · `R` Diganti nama
 - [`dcdffba` · 2026-12-08 — Langkah tengah netral pada skala jawaban dan kursor tangga](#dcdffba-2026-12-08-langkah-tengah-netral-pada-skala-jawaban-dan-kursor-tangga)
 - [`870a17e` · 2026-12-07 — Analisis awal dan dasbor interaktif](#870a17e-2026-12-07-analisis-awal-dan-dasbor-interaktif)
 
-## 2027-01-01: Periksa situs sebelum diterbitkan
+## 2027-01-01: Tampilkan jawaban sebagai dua gerbang dan beri situs tampilannya sendiri
+
+Situs ini tampak seperti situs DBD dengan warna lain, dan hasil yang khas dari model ini, yaitu pengaruh yang berbeda di dua batas kategori, sulit ditemukan. Hasil itu kini membuka kedua halaman. Tidak ada hasil yang dihitung ulang.
+
+### Ringkasan perubahan
+
+- **Dua gerbang (`dashboard/gates.js`):** 5.359 jawaban digambar sebagai 100 orang yang dipisahkan dua gerbang. Tabel di bawahnya memuat odds ratio di tiap gerbang dengan interval 95%, atau menyebut bahwa belum ada bukti perbedaan.
+- **Empat bagian, dari sebelumnya delapan tab (`dashboard/index.html`):** Dua gerbang, Negara, Coba profil, serta Model dan data. Tautan ke tab lama tetap membuka bagian yang memuat isinya.
+- **Gaya buku tabungan (`dashboard/base.css`):** menu ungu di sisi kiri, gerbang tembaga, dan satu skala ungu dari terang ke gelap untuk tiga jawaban yang berurutan. Skala ini menggantikan merah, kuning, dan hijau. Kedua tema sudah disesuaikan.
+- **Halaman awal (`index.html`):** dua gerbang, perbandingan negara, dan tautan ke kalkulator profil.
+
+### Berkas berubah (8)
+
+- `M` `README.md` — panduan membaca halaman yang baru
+- `M` `dashboard/base.css` — gaya buku tabungan untuk kedua tema
+- `A` `dashboard/gates.js` — gambar dan tabel dua gerbang yang dipakai kedua halaman
+- `M` `dashboard/index.html` — susunan empat bagian dan teks baru
+- `M` `docs/CHANGELOG.id.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/README.id.md` — panduan membaca halaman yang baru
+- `M` `index.html` — halaman awal yang dibuka dengan dua gerbang
+
+---
+
+## `4934cf8` (2027-01-01): Periksa situs sebelum diterbitkan
 
 GitHub kini membuka situs sebelum menerbitkannya. Bila ada yang rusak, langkah penerbitan tidak berjalan dan situs yang tayang tetap seperti semula.
 

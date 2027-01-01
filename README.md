@@ -24,24 +24,16 @@ All results are associations from observational survey data, not causal effects.
 
 ## How to read the dashboard
 
-Select **Open dashboard** on the landing page for the [full dashboard](https://febrianggi.github.io/financial-resilience/dashboard/). Select **Home** to return.
+The landing page draws the 5,359 answers as 100 people, split by two gates. **Gate 1** separates "very difficult" from the other answers, and **Gate 2** separates "not difficult" from the rest. They are the two category boundaries of the model. The table below the figure shows how strongly internet access, education and area of residence relate to passing each gate. A figure below 1× means the gate is harder to pass than for the reference group. **Where is the first gate hardest to pass?** compares the countries: pick an answer and a country.
 
-In **Responses by country**, choose a response category and select a country. The bars show the unweighted sample. The selected share is compared with all respondents across the six countries. Vietnam was surveyed in 2022. The other five countries were surveyed in 2021. Use **Overview**, **Countries**, **Simulator** or **Open dashboard** for the full analysis. The PPOM uses survey weights.
+The menu at the side opens the [dashboard](https://febrianggi.github.io/financial-resilience/dashboard/). **ID / EN** and the moon or sun button switch language and theme. Most cards have a **Chart / Table** switch, and hovering over a bar, point or cell shows its exact values. The dashboard has four parts:
 
-The bar at the top right switches language (**ID / EN**) and theme (moon / sun button). On the dashboard, the model summary shows the **financial resilience ladder**: the share of each answer with the two model boundaries (**Boundary 1** and **Boundary 2**) marked on it. Most cards have a **Chart / Table** switch, and hovering over a bar, point, or cell shows its exact values.
+1. **Two gates:** the landing page figure and table, then **Every effect in the model**, a forest plot of all parameters on a log scale. Filter it by **Group**, tick **Significant only**, or tick **Compare with the PO model** to overlay the odds ratios of the initial PO model.
+2. **Countries:** the answers in each country with **Sort** (**A to Z**, **Hardest first**, **Most resilient first**), and the country odds ratios from the final model.
+3. **Try a profile:** choose a country, age, education, income quintile, work status, area, saving and internet access to see the predicted chance of each answer, next to a fixed reference profile. **Example vulnerable profile**, **Example resilient profile** and **Back to reference profile** fill the form in one click. **Answers by group** below it shows the sample by characteristic, as **Percent** or **Count**.
+4. **Model and data:** the proportional odds tests (**LRT per predictor** or **Brant**), the multicollinearity check (adjusted GVIF), the candidate models ranked by **AIC** or **BIC**, the model fit and confusion matrix, the data cleaning, variables, equations, limits and references.
 
-The eight tabs:
-
-1. **Overview:** key findings with the main odds ratios, the answer mix per country, and why the final model is a PPOM. Each finding has a button that opens the tab with the detail.
-2. **Countries:** the answer mix per country with **Sort** (**A to Z**, **Hardest first**, **Most resilient first**), and the country odds ratios from the final model.
-3. **Profiles:** pick a **Characteristic** (education, income, age, work status, area, saved, internet access) and switch between **Percent** and **Count**. The line under the chart gives the matching odds ratio from the model.
-4. **Model choice:** the proportional odds tests (**LRT per predictor** or **Brant**), the multicollinearity check (adjusted GVIF), and the candidate models ranked by **AIC** or **BIC**.
-5. **Odds ratios:** a forest plot of every parameter on a log scale. Filter by **Group**, tick **Significant only**, or tick **Compare with the PO model** to overlay the odds ratios of the initial PO model. The table view lists the estimate, raw OR, final OR, confidence interval, and `p`-value.
-6. **Simulator:** choose a country, age, education, income quintile, work status, area, saving, and internet access to see the predicted probability of each answer, next to a fixed reference profile. **Example vulnerable profile**, **Example resilient profile**, and **Back to reference profile** fill the form in one click.
-7. **Model accuracy:** the joint LR test, deviance G², pseudo R², the confusion matrix (**Count** or **% of actual row**), and the classification metrics.
-8. **Data & method:** data cleaning, variables and reference categories, model equations, limitations, and references.
-
-Answer distributions in the **Countries** and **Profiles** tabs are unweighted sample counts; the model uses the survey weight `wgt`.
+Answer shares in **Countries** and **Answers by group** are unweighted sample counts. The model uses the survey weight `wgt`.
 
 ## Data
 
@@ -114,7 +106,8 @@ Rscript -e 'rmarkdown::render("analysis/AnalisisFinancialResilience.Rmd")'
 |---|---|
 | [`dashboard/index.html`](dashboard/index.html) | Interactive dashboard (no build step, no libraries) |
 | [`dashboard/base.css`](dashboard/base.css) | Styles shared by the landing page and the dashboard |
-| [`index.html`](index.html) | Interactive country comparison and dashboard shortcuts |
+| [`dashboard/gates.js`](dashboard/gates.js) | The two gates figure and table, shared by both pages |
+| [`index.html`](index.html) | Landing page: the two gates and the country comparison |
 | [`analysis/AnalisisFinancialResilience.Rmd`](analysis/AnalisisFinancialResilience.Rmd) | Full analysis in R Markdown (Indonesian) |
 | [`data/results.json`](data/results.json) | Model results used by the dashboard |
 | [`tests/check_data.py`](tests/check_data.py) | Consistency check for the results and the dashboard |

@@ -6,7 +6,8 @@ Status: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2027-01-01: Check the site before it is published](#2027-01-01-check-the-site-before-it-is-published)
+- [2027-01-01: Show the answers as two gates and give the site its own look](#2027-01-01-show-the-answers-as-two-gates-and-give-the-site-its-own-look)
+- [`4934cf8` (2027-01-01): Check the site before it is published](#4934cf8-2027-01-01-check-the-site-before-it-is-published)
 - [`22d7e3b` (2026-12-29): Share the common styles of both pages](#22d7e3b-2026-12-29-share-the-common-styles-of-both-pages)
 - [`63707b6` (2026-12-18): Compare emergency fund responses by country](#63707b6-2026-12-18-compare-emergency-fund-responses-by-country)
 - [`74fbd1c` (2026-12-18): Avoid duplicate simulator and tooltip updates](#74fbd1c-2026-12-18-avoid-duplicate-simulator-and-tooltip-updates)
@@ -17,7 +18,31 @@ Status: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`dcdffba` · 2026-12-08 — Neutral middle step on the response scale and ladder cursor](#dcdffba-2026-12-08-neutral-middle-step-on-the-response-scale-and-ladder-cursor)
 - [`870a17e` · 2026-12-07 — Initial analysis and interactive dashboard](#870a17e-2026-12-07-initial-analysis-and-interactive-dashboard)
 
-## 2027-01-01: Check the site before it is published
+## 2027-01-01: Show the answers as two gates and give the site its own look
+
+The site looked like the dengue site in another colour, and the result that is special to this model, effects that differ between the two category boundaries, was hard to find. That result now opens both pages. No result was recomputed.
+
+### What changed
+
+- **Two gates (`dashboard/gates.js`):** the 5,359 answers are drawn as 100 people split by two gates. The table below shows the odds ratio at each gate with its 95% interval, or says that there is no evidence of a difference.
+- **Four parts instead of eight tabs (`dashboard/index.html`):** Two gates, Countries, Try a profile, and Model and data. Links to the earlier tabs still open the part that holds their content.
+- **Savings passbook style (`dashboard/base.css`):** a violet menu at the side, copper gates, and one violet scale from light to dark for the three ordered answers. It replaces the red, amber and green scale. Both themes are covered.
+- **Landing page (`index.html`):** the gates, the country comparison, and a link to the profile calculator.
+
+### Changed files (8)
+
+- `M` `README.md` — the reading guide for the new pages
+- `M` `dashboard/base.css` — the passbook style in both themes
+- `A` `dashboard/gates.js` — the two gates figure and table used by both pages
+- `M` `dashboard/index.html` — the four-part layout and new texts
+- `M` `docs/CHANGELOG.id.md` — this entry, and the hash of the previous one
+- `M` `docs/CHANGELOG.md` — this entry, and the hash of the previous one
+- `M` `docs/README.id.md` — the reading guide for the new pages
+- `M` `index.html` — landing page that opens with the two gates
+
+---
+
+## `4934cf8` (2027-01-01): Check the site before it is published
 
 GitHub now opens the site before publishing it. When something is broken, the publish step does not run and the live site stays as it was.
 
