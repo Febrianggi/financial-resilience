@@ -6,7 +6,8 @@ Status: `A` Ditambah · `M` Diubah · `D` Dihapus · `R` Diganti nama
 
 ## Daftar Isi
 
-- [2027-01-01: Tampilkan jawaban sebagai dua gerbang dan beri situs tampilannya sendiri](#2027-01-01-tampilkan-jawaban-sebagai-dua-gerbang-dan-beri-situs-tampilannya-sendiri)
+- [2027-01-02: Sembunyikan scrollbar abu-abu](#2027-01-02-sembunyikan-scrollbar-abu-abu)
+- [`304faef` (2027-01-01): Tampilkan jawaban sebagai dua gerbang dan beri situs tampilannya sendiri](#304faef-2027-01-01-tampilkan-jawaban-sebagai-dua-gerbang-dan-beri-situs-tampilannya-sendiri)
 - [`4934cf8` (2027-01-01): Periksa situs sebelum diterbitkan](#4934cf8-2027-01-01-periksa-situs-sebelum-diterbitkan)
 - [`22d7e3b` (2026-12-29): Satukan gaya yang sama di kedua halaman](#22d7e3b-2026-12-29-satukan-gaya-yang-sama-di-kedua-halaman)
 - [`63707b6` (2026-12-18): Bandingkan jawaban dana darurat per negara](#63707b6-2026-12-18-bandingkan-jawaban-dana-darurat-per-negara)
@@ -18,7 +19,22 @@ Status: `A` Ditambah · `M` Diubah · `D` Dihapus · `R` Diganti nama
 - [`dcdffba` · 2026-12-08 — Langkah tengah netral pada skala jawaban dan kursor tangga](#dcdffba-2026-12-08-langkah-tengah-netral-pada-skala-jawaban-dan-kursor-tangga)
 - [`870a17e` · 2026-12-07 — Analisis awal dan dasbor interaktif](#870a17e-2026-12-07-analisis-awal-dan-dasbor-interaktif)
 
-## 2027-01-01: Tampilkan jawaban sebagai dua gerbang dan beri situs tampilannya sendiri
+## 2027-01-02: Sembunyikan scrollbar abu-abu
+
+Scrollbar abu-abu di tepi kanan halaman sudah tidak tampil. Halaman tetap bisa digulir dengan roda mouse, sentuhan, dan keyboard.
+
+### Ringkasan perubahan
+
+- **Halaman dan panel (`dashboard/base.css`):** scrollbar halaman dan semua panel yang bergulir naik turun disembunyikan.
+- **Tabel lebar (`dashboard/base.css`):** bagian yang bergulir ke samping tetap punya garis tipis tanpa panah, supaya pengguna mouse tahu masih ada isi lain.
+
+### Berkas berubah (3)
+
+- `M` `dashboard/base.css` — menyembunyikan scrollbar
+- `M` `docs/CHANGELOG.id.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash entri sebelumnya
+
+## `304faef` (2027-01-01): Tampilkan jawaban sebagai dua gerbang dan beri situs tampilannya sendiri
 
 Situs ini tampak seperti situs DBD dengan warna lain, dan hasil yang khas dari model ini, yaitu pengaruh yang berbeda di dua batas kategori, sulit ditemukan. Hasil itu kini membuka kedua halaman. Tidak ada hasil yang dihitung ulang.
 

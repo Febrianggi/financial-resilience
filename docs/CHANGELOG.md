@@ -6,7 +6,8 @@ Status: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2027-01-01: Show the answers as two gates and give the site its own look](#2027-01-01-show-the-answers-as-two-gates-and-give-the-site-its-own-look)
+- [2027-01-02: Hide the grey scrollbar](#2027-01-02-hide-the-grey-scrollbar)
+- [`304faef` (2027-01-01): Show the answers as two gates and give the site its own look](#304faef-2027-01-01-show-the-answers-as-two-gates-and-give-the-site-its-own-look)
 - [`4934cf8` (2027-01-01): Check the site before it is published](#4934cf8-2027-01-01-check-the-site-before-it-is-published)
 - [`22d7e3b` (2026-12-29): Share the common styles of both pages](#22d7e3b-2026-12-29-share-the-common-styles-of-both-pages)
 - [`63707b6` (2026-12-18): Compare emergency fund responses by country](#63707b6-2026-12-18-compare-emergency-fund-responses-by-country)
@@ -18,7 +19,22 @@ Status: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`dcdffba` · 2026-12-08 — Neutral middle step on the response scale and ladder cursor](#dcdffba-2026-12-08-neutral-middle-step-on-the-response-scale-and-ladder-cursor)
 - [`870a17e` · 2026-12-07 — Initial analysis and interactive dashboard](#870a17e-2026-12-07-initial-analysis-and-interactive-dashboard)
 
-## 2027-01-01: Show the answers as two gates and give the site its own look
+## 2027-01-02: Hide the grey scrollbar
+
+The grey scrollbar at the right edge of the page is gone. Pages still scroll with the mouse wheel, touch and the keyboard.
+
+### What changed
+
+- **Page and panels (`dashboard/base.css`):** the scrollbar of the page and of every panel that scrolls up and down is hidden.
+- **Wide tables (`dashboard/base.css`):** areas that scroll sideways keep a thin bar without arrows, so a mouse user can see that there is more.
+
+### Changed files (3)
+
+- `M` `dashboard/base.css` — hides the scrollbars
+- `M` `docs/CHANGELOG.id.md` — this entry, and the hash of the previous one
+- `M` `docs/CHANGELOG.md` — this entry, and the hash of the previous one
+
+## `304faef` (2027-01-01): Show the answers as two gates and give the site its own look
 
 The site looked like the dengue site in another colour, and the result that is special to this model, effects that differ between the two category boundaries, was hard to find. That result now opens both pages. No result was recomputed.
 

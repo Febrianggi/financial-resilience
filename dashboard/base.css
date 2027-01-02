@@ -19,6 +19,13 @@
   --heat-lo: 53,39,63; --heat-hi: 220,200,236;
   color-scheme: dark;
 }
+/* No grey side bar: pages still scroll by wheel, touch and keys. Only areas that scroll sideways keep a thin bar. */
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; } }
+html { scrollbar-width: none; }
+@media (pointer: fine) {
+  ::-webkit-scrollbar { width: 0; height: 6px; }
+  ::-webkit-scrollbar-thumb { border-radius: 3px; background: rgb(128 128 128 / .5); }
+}
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: var(--bg); scroll-padding-top: 20px; }
 body { margin: 0; background: linear-gradient(90deg, var(--cover) 252px, var(--bg) 252px); color: var(--text); font: 400 1rem/1.6 var(--sans); font-variant-numeric: tabular-nums; display: grid; grid-template-columns: 252px minmax(0, 1fr); }
